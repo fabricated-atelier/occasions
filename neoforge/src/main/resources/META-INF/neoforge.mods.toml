@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT, ARR (Assets)"
+issueTrackerURL = "https://github.com/fabricated-atelier/occasions/issues"
+
+[[mods]]
+modId = "occasions"
+version = "${version}"
+displayName = "Occasions"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/occasions"
+iconFile = "assets/occasions/icon.png"
+authors = "ShiroJR, Globox_Z"
+description = '''Occasions just happen.'''
+
+[[mixins]]
+config = "occasions.mixins.json"
+
+[[dependencies.occasions]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.occasions]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.occasions]]
+modId = "cloth_config"
+type = "required"
+versionRange = "[${cloth_config_version},)"
+ordering = "NONE"
+side = "BOTH"

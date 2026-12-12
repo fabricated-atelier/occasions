@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "occasions",
+  "version": "${version}",
+  "name": "Occasions",
+  "description": "Occasions just happen.",
+  "authors": [
+    "ShiroJR",
+    "Globox_Z"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/occasions",
+    "sources": "https://github.com/fabricated-atelier/Occasions",
+    "issues": "https://github.com/fabricated-atelier/Occasions/issues"
+  },
+  "license": [
+    "MIT",
+    "ARR (Assets)"
+  ],
+  "icon": "assets/occasions/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.occasions.fabric.OccasionsMainFabric"
+    ],
+    "client": [
+      "net.occasions.fabric.client.OccasionsFabricClient"
+    ],
+    "modmenu": [
+      "net.occasions.fabric.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "occasions.mixins.json"
+  ],
+  "depends": {
+    "java": ">=25",
+    "minecraft": ">=${minecraft_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "fabricloader": ">=${loader_version}",
+    "cloth-config2": ">=${cloth_config_version}"
+  },
+  "custom": {
+    "mc-publish": {
+      "modrinth": "X",
+      "curseforge": 0
+    }
+  }
+}
