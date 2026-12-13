@@ -3,7 +3,10 @@
   "minVersion": "0.8",
   "package": "net.occasions.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "ServerLevelMixin",
+    "WorldGenRegionMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
