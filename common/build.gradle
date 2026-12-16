@@ -25,9 +25,12 @@ configurations {
     }
 }
 
+sourceSets.main.resources.srcDir 'src/main/generated'
+
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    // commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.srcDirs.each { commonResources it }   // for multi-loader setup
 }
 
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)

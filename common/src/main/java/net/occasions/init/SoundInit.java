@@ -14,7 +14,7 @@ public interface SoundInit {
     List<SoundEvent> ALL = new ArrayList<>();
 
     SoundEvent MAGIC_CHARGE_UP = register("magic_charge_up");
-    SoundEvent MAGIC_CHARGE_DOWN = register("magic_charge_up");
+    SoundEvent MAGIC_CHARGE_DOWN = register("magic_charge_down");
     SoundEvent MAGIC_CHARGE_UP_CRUSHED = register("magic_charge_up_crushed");
     SoundEvent MAGIC_CHARGE_DOWN_CRUSHED = register("magic_charge_down_crushed");
 

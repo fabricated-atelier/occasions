@@ -26,6 +26,9 @@
     "client": [
       "net.occasions.fabric.client.OccasionsFabricClient"
     ],
+    "fabric-datagen": [
+      "net.occasions.fabric.datagen.OccasionsDatagen"
+    ],
     "modmenu": [
       "net.occasions.fabric.client.ModMenuIntegration"
     ]

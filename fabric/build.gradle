@@ -34,6 +34,16 @@ loom {
     }
 }
 
+fabricApi {
+    configureDataGeneration() {
+        client = true
+
+        // for multi loader setup:
+        outputDirectory = project(':common').file('src/main/generated')
+        addToResources = false
+    }
+}
+
 processResources {
     def expandProps = [
             'version'             : project.version,
