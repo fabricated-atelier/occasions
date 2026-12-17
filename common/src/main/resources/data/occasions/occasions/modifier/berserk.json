@@ -1,0 +1,62 @@
+{
+  "entities": "#minecraft:zombies",
+  "max_level": 5,
+  "weight": 20,
+  "color": "#C0302A",
+  "attributes": [
+    {
+      "attribute": "minecraft:armor",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 1,
+        "per_level_above_first": 1
+      }
+    },
+    {
+      "attribute": "minecraft:scale",
+      "operation": "add_multiplied_base",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 0.05,
+        "per_level_above_first": 0.05
+      }
+    }
+  ],
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "to_apply": "minecraft:slowness",
+          "min_duration": 3,
+          "max_duration": 3,
+          "min_amplifier": 0,
+          "max_amplifier": {
+            "type": "minecraft:linear",
+            "base": 0,
+            "per_level_above_first": 0.25
+          }
+        }
+      }
+    ],
+    "tick": [
+      {
+        "interval": 40,
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "to_apply": "minecraft:speed",
+          "min_duration": 3,
+          "max_duration": 3,
+          "min_amplifier": 0,
+          "max_amplifier": 0
+        }
+      }
+    ]
+  }
+}
