@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 import net.occasions.OccasionsMain;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.EffectInit;
+import net.occasions.init.SoundInit;
 import net.occasions.network.packet.ModifierSyncPayload;
 
 @Mod(OccasionsMain.MOD_ID)
@@ -24,6 +25,12 @@ public class OccasionsMainNeoForge {
             HolderLookup.Provider registries = event.getServerResources().getRegistryLookup();
             event.addListener(ModifierLoader.ID, new ModifierLoader(state -> registries));
         });
+        SoundInit.ALL.forEach(soundEvent ->
+                modBus.addListener(RegisterEvent.class, event ->
+                        event.register(Registries.SOUND_EVENT, helper ->
+                                helper.register(soundEvent.location(), soundEvent))
+                )
+        );
     }
 
 }

@@ -22,7 +22,7 @@ public class OccasionsSoundsProvider extends FabricSoundsProvider {
             Identifier soundId = soundEvent.location();
             String subtitle = "sound.%s.%s".formatted(OccasionsMain.MOD_ID, soundId.getPath());
             exporter.add(soundEvent, SoundTypeBuilder.of(soundEvent)
-                    .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(soundEvent))
+                    .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(soundId))
                     .subtitle(subtitle));
         }
     }
