@@ -7,7 +7,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.occasions.OccasionsMain;
-import net.occasions.init.SoundInit;
+import net.occasions.init.SoundEventInit;
+import net.occasions.util.IdentifierHolder;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -18,11 +19,12 @@ public class OccasionsSoundsProvider extends FabricSoundsProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registryLookup, SoundExporter exporter) {
-        for (SoundEvent soundEvent : SoundInit.ALL) {
-            Identifier soundId = soundEvent.location();
+        for (IdentifierHolder<SoundEvent> soundEventHolder : SoundEventInit.ALL) {
+            Identifier soundId = soundEventHolder.id();
             String subtitle = "sound.%s.%s".formatted(OccasionsMain.MOD_ID, soundId.getPath());
+            SoundEvent soundEvent = soundEventHolder.entry();
             exporter.add(soundEvent, SoundTypeBuilder.of(soundEvent)
-                    .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(soundId))
+                    .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(soundEventHolder.id()))
                     .subtitle(subtitle));
         }
     }

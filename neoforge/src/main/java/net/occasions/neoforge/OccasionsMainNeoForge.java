@@ -10,8 +10,9 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.occasions.OccasionsMain;
 import net.occasions.data.ModifierLoader;
-import net.occasions.init.EffectInit;
-import net.occasions.init.SoundInit;
+import net.occasions.init.EntityEffectInit;
+import net.occasions.init.MobEffectInit;
+import net.occasions.init.SoundEventInit;
 import net.occasions.network.packet.ModifierSyncPayload;
 
 @Mod(OccasionsMain.MOD_ID)
@@ -19,16 +20,31 @@ public class OccasionsMainNeoForge {
 
     public OccasionsMainNeoForge(IEventBus modBus) {
         OccasionsMain.init();
-        modBus.addListener(RegisterEvent.class, event -> event.register(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, helper -> EffectInit.register(helper::register)));
+
         modBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1").optional().playToClient(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC));
         NeoForge.EVENT_BUS.addListener(AddServerReloadListenersEvent.class, event -> {
             HolderLookup.Provider registries = event.getServerResources().getRegistryLookup();
             event.addListener(ModifierLoader.ID, new ModifierLoader(state -> registries));
         });
-        SoundInit.ALL.forEach(soundEvent ->
+
+        EntityEffectInit.ALL.forEach(entryHolder ->
+                modBus.addListener(RegisterEvent.class, event ->
+                        event.register(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, helper ->
+                                helper.register(entryHolder.id(), entryHolder.entry()))
+                )
+        );
+
+        MobEffectInit.ALL.forEach(entryHolder ->
+                modBus.addListener(RegisterEvent.class, event ->
+                        event.register(Registries.MOB_EFFECT, helper ->
+                                helper.register(entryHolder.id(), entryHolder.entry()))
+                )
+        );
+
+        SoundEventInit.ALL.forEach(entryHolder ->
                 modBus.addListener(RegisterEvent.class, event ->
                         event.register(Registries.SOUND_EVENT, helper ->
-                                helper.register(soundEvent.location(), soundEvent))
+                                helper.register(entryHolder.id(), entryHolder.entry()))
                 )
         );
     }
