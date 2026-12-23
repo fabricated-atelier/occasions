@@ -1,8 +1,11 @@
 package net.occasions.fabric;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
+import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
@@ -10,8 +13,10 @@ import net.occasions.OccasionsMain;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.EntityEffectInit;
 import net.occasions.init.MobEffectInit;
+import net.occasions.init.OccasionInit;
 import net.occasions.init.SoundEventInit;
 import net.occasions.network.packet.ModifierSyncPayload;
+import net.occasions.occasion.OccasionType;
 
 public class OccasionsMainFabric implements ModInitializer {
 
@@ -20,7 +25,16 @@ public class OccasionsMainFabric implements ModInitializer {
         OccasionsMain.init();
 
         PayloadTypeRegistry.clientboundPlay().register(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC);
-        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(ModifierLoader.ID, new ModifierLoader(state -> state.get(ResourceLoader.REGISTRY_LOOKUP_KEY)));
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
+                ModifierLoader.ID,
+                new ModifierLoader(state -> state.get(ResourceLoader.REGISTRY_LOOKUP_KEY))
+        );
+        MappedRegistry<OccasionType> occasionRegistry = FabricRegistryBuilder.create(OccasionsMain.OCCASIONS_REGISTRY_KEY)
+                .attribute(RegistryAttribute.MODDED)
+                .attribute(RegistryAttribute.SYNCED)
+                .attribute(RegistryAttribute.SAVE_DATA_VALIDATED)
+                .buildAndRegister();
+
 
         EntityEffectInit.ALL.forEach(holder ->
                 Registry.register(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, holder.id(), holder.entry())
@@ -32,6 +46,10 @@ public class OccasionsMainFabric implements ModInitializer {
 
         SoundEventInit.ALL.forEach(holder ->
                 Registry.register(BuiltInRegistries.SOUND_EVENT, holder.id(), holder.entry())
+        );
+
+        OccasionInit.ALL.forEach(holder ->
+                Registry.register(occasionRegistry, holder.id(), holder.entry())
         );
     }
 }
