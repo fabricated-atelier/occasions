@@ -1,11 +1,31 @@
 package net.occasions.occasion;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.Level;
 
 public class OccasionEntry {
-    private final OccasionType type;
+    public static final Codec<OccasionEntry> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+                    OccasionType.CODEC.fieldOf("type").forGetter(occasionEntry -> Holder.direct(occasionEntry.getType())),
+                    ExtraCodecs.POSITIVE_LONG.fieldOf("startTime").forGetter(o -> o.startTime),
+                    Codec.LONG.fieldOf("duration").forGetter(o -> o.duration)
+            ).apply(builder, OccasionEntry::new)
+    );
 
+    public static final StreamCodec<RegistryFriendlyByteBuf, OccasionEntry> STREAM_CODEC = StreamCodec.composite(
+            OccasionType.STREAM_CODEC, occasionEntry -> Holder.direct(occasionEntry.getType()),
+            ByteBufCodecs.LONG, occasionEntry -> occasionEntry.startTime,
+            ByteBufCodecs.LONG, occasionEntry -> occasionEntry.duration,
+            OccasionEntry::new
+    );
+
+    private final OccasionType type;
     private long startTime;
     private long duration;
     private boolean previouslyActive;
@@ -15,6 +35,12 @@ public class OccasionEntry {
         this.startTime = 0;
         this.duration = -1;
         this.previouslyActive = false;
+    }
+
+    public OccasionEntry(Holder<OccasionType> typeHolder, long startTime, long duration) {
+        this(typeHolder.value());
+        this.startTime = startTime;
+        this.duration = duration;
     }
 
     public OccasionEntry setStartTime(long time) {
