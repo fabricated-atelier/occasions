@@ -1,6 +1,5 @@
 package net.occasions.occasion.types;
 
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
@@ -31,16 +30,6 @@ public class CrimsonPhase extends OccasionType {
 
     @Override
     public void onFinish(Level level, OccasionEntry entry) {
-
-    }
-
-    @Override
-    public void onPlayerJoinedWorldWhileActive(ServerPlayer player, OccasionEntry entry) {
-
-    }
-
-    @Override
-    public void onPlayerLeftWorldWhileActive(ServerPlayer player, OccasionEntry entry) {
 
     }
 }

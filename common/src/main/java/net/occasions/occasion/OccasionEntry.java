@@ -6,7 +6,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
 public record OccasionEntry(Holder<OccasionType> type, long startTime, long duration) {
@@ -62,11 +61,4 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         this.getType().onFinish(level, this);
     }
 
-    public void onPlayerJoinedWhileActive(ServerPlayer player) {
-        this.getType().onPlayerJoinedWorldWhileActive(player, this);
-    }
-
-    public void onPlayerLeftWhileActive(ServerPlayer player) {
-        this.getType().onPlayerLeftWorldWhileActive(player, this);
-    }
 }
