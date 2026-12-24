@@ -7,6 +7,8 @@ import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
 
 public class CrimsonPhase extends OccasionType {
+    // work in progress
+
     @Override
     public OccasionGrade getGrade() {
         return OccasionGrade.DANGEROUS;

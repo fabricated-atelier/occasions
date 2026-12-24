@@ -6,11 +6,12 @@
   "mixins": [
     "EntityMixin",
     "LivingEntityMixin",
-    "MobMixin"
+    "MobMixin",
+    "ServerLevelMixin"
   ],
   "client": [
-    "client.LivingEntityRenderStateMixin",
     "client.LivingEntityRendererMixin",
+    "client.LivingEntityRenderStateMixin",
     "client.MobRendererMixin"
   ],
   "injectors": {

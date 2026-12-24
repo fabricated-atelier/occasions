@@ -16,6 +16,7 @@ import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
+import net.occasions.network.packet.SyncOccasionS2CPayload;
 
 @Mod(OccasionsMain.MOD_ID)
 public class OccasionsMainNeoForge {
@@ -23,7 +24,13 @@ public class OccasionsMainNeoForge {
     public OccasionsMainNeoForge(IEventBus modBus) {
         OccasionsMain.init();
 
-        modBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1").optional().playToClient(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC));
+        modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
+                event.registrar("1").optional().playToClient(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC)
+        );
+        modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
+                event.registrar("1").optional().playToClient(SyncOccasionS2CPayload.TYPE, SyncOccasionS2CPayload.STREAM_CODEC)
+        );
+
         NeoForge.EVENT_BUS.addListener(AddServerReloadListenersEvent.class, event -> {
             HolderLookup.Provider registries = event.getServerResources().getRegistryLookup();
             event.addListener(ModifierLoader.ID, new ModifierLoader(state -> registries));

@@ -14,12 +14,23 @@ import net.occasions.OccasionsMain;
 import net.occasions.client.ModifierBorderOverlay;
 import net.occasions.network.packet.ModifierSyncClientPacket;
 import net.occasions.network.packet.ModifierSyncPayload;
+import net.occasions.network.packet.SyncOccasionS2CPayload;
 
 @Mod(value = OccasionsMain.MOD_ID, dist = Dist.CLIENT)
 public class OccasionsNeoForgeClient {
 
     public OccasionsNeoForgeClient(IEventBus modBus, ModContainer container) {
-        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event -> event.register(ModifierSyncPayload.TYPE, (payload, context) -> ModifierSyncClientPacket.handleModifierSync(payload)));
+        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
+                event.register(ModifierSyncPayload.TYPE, (payload, context) ->
+                        ModifierSyncClientPacket.handleModifierSync(payload)
+                )
+        );
+        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
+                event.register(SyncOccasionS2CPayload.TYPE, (payload, context) ->
+                        payload.apply()
+                )
+        );
+
         modBus.addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModifierBorderOverlay.ID, ModifierBorderOverlay::render));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> ModifierBorderOverlay.tick(Minecraft.getInstance()));
     }

@@ -15,6 +15,7 @@ import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
+import net.occasions.network.packet.SyncOccasionS2CPayload;
 import net.occasions.occasion.OccasionType;
 
 public class OccasionsMainFabric implements ModInitializer {
@@ -24,6 +25,8 @@ public class OccasionsMainFabric implements ModInitializer {
         OccasionsMain.init();
 
         PayloadTypeRegistry.clientboundPlay().register(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncOccasionS2CPayload.TYPE, SyncOccasionS2CPayload.STREAM_CODEC);
+
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
                 ModifierLoader.ID,
                 new ModifierLoader(state -> state.get(ResourceLoader.REGISTRY_LOOKUP_KEY))
