@@ -15,5 +15,6 @@
   "text.autoconfig.occasions.option.tintStrength": "Tint Strength",
   "text.autoconfig.occasions.option.tintStrength.@Tooltip": "How strongly modified mobs are tinted in their modifier color, from 0 to 1",
   "occasions.modifier.name_with_level": "%s %s",
-  "modifier.occasions.berserk": "Berserk %s"
+  "modifier.occasions.berserk": "Berserk %s",
+  "commands.occasions.dimension.invalid": "Chosen Dimension does not support Occasion Phase type"
 }

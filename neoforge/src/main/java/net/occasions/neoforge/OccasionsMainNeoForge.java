@@ -6,16 +6,15 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import net.occasions.OccasionsMain;
+import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
-import net.occasions.init.EntityEffectInit;
-import net.occasions.init.MobEffectInit;
-import net.occasions.init.OccasionInit;
-import net.occasions.init.SoundEventInit;
+import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 
 @Mod(OccasionsMain.MOD_ID)
@@ -37,36 +36,43 @@ public class OccasionsMainNeoForge {
                 )
         );
 
-        EntityEffectInit.ALL.forEach(entryHolder ->
-                modBus.addListener(RegisterEvent.class, event ->
-                        event.register(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, helper ->
-                                helper.register(entryHolder.id(), entryHolder.entry()))
-                )
-        );
-
-        MobEffectInit.ALL.forEach(entryHolder ->
-                modBus.addListener(RegisterEvent.class, event ->
-                        event.register(Registries.MOB_EFFECT, helper ->
-                                helper.register(entryHolder.id(), entryHolder.entry()))
-                )
-        );
-
-        SoundEventInit.ALL.forEach(entryHolder ->
-                modBus.addListener(RegisterEvent.class, event ->
-                        event.register(Registries.SOUND_EVENT, helper ->
-                                helper.register(entryHolder.id(), entryHolder.entry()))
-                )
-        );
-
-        OccasionInit.ALL.forEach(holder ->
-                modBus.addListener(RegisterEvent.class, event ->
-                        event.register(OccasionsMain.OCCASIONS_REGISTRY_KEY, helper ->
+        modBus.addListener(RegisterEvent.class, event ->
+                event.register(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, helper ->
+                        EntityEffectInit.ALL.forEach(holder ->
                                 helper.register(holder.id(), holder.entry())
                         )
                 )
         );
 
+        modBus.addListener(RegisterEvent.class, event ->
+                event.register(Registries.MOB_EFFECT, helper ->
+                        MobEffectInit.ALL.forEach(holder ->
+                                helper.register(holder.id(), holder.entry())
+                        )
+                )
+        );
 
+        modBus.addListener(RegisterEvent.class, event ->
+                event.register(Registries.SOUND_EVENT, helper ->
+                        SoundEventInit.ALL.forEach(holder ->
+                                helper.register(holder.id(), holder.entry())
+                        )
+                )
+        );
+
+        modBus.addListener(RegisterEvent.class, event ->
+                event.register(OccasionsMain.OCCASIONS_REGISTRY_KEY, helper ->
+                        OccasionInit.ALL.forEach(holder -> helper.register(holder.id(), holder.entry()))
+                )
+        );
+
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event ->
+                CommandInit.ALL.forEach(holder -> {
+                            CommandProvider.getOrCreateBaseNode(event.getDispatcher());
+                            holder.entry().register(event.getDispatcher(), event.getBuildContext(), event.getCommandSelection());
+                        }
+                )
+        );
     }
 
 }

@@ -1,6 +1,7 @@
 package net.occasions.fabric;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -10,11 +11,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
 import net.occasions.OccasionsMain;
+import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
-import net.occasions.init.EntityEffectInit;
-import net.occasions.init.MobEffectInit;
-import net.occasions.init.OccasionInit;
-import net.occasions.init.SoundEventInit;
+import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 import net.occasions.occasion.OccasionType;
 
@@ -50,6 +49,13 @@ public class OccasionsMainFabric implements ModInitializer {
 
         OccasionInit.ALL.forEach(holder ->
                 Registry.register(occasionRegistry, holder.id(), holder.entry())
+        );
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
+                    CommandProvider.getOrCreateBaseNode(dispatcher);
+                    CommandInit.ALL.forEach(holder ->
+                            holder.entry().register(dispatcher, buildContext, selection)
+                    );
+                }
         );
     }
 }

@@ -22,6 +22,7 @@ public class OccasionsMain {
         EntityEffectInit.init();
         MobEffectInit.init();
         OccasionInit.init();
+        CommandInit.init();
     }
 
     public static Identifier identifierOf(String name) {
