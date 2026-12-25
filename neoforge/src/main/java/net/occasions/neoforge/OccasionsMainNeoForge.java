@@ -21,9 +21,6 @@ import java.util.function.Supplier;
 
 @Mod(OccasionsMain.MOD_ID)
 public class OccasionsMainNeoForge {
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, OccasionsMain.MOD_ID);
-
     public static Supplier<AttachmentType<OccasionsData>> OCCASIONS_DATA;
 
 
@@ -36,7 +33,7 @@ public class OccasionsMainNeoForge {
 
         NeoForge.EVENT_BUS.addListener(AddServerReloadListenersEvent.class, event -> {
             HolderLookup.Provider registries = event.getServerResources().getRegistryLookup();
-            event.addListener(ModifierLoader.ID, new ModifierLoader(state -> registries));
+            event.addListener(ModifierLoader.ID, new ModifierLoader(_ -> registries));
         });
         modBus.addListener(NewRegistryEvent.class, event ->
                 event.register(
@@ -84,7 +81,9 @@ public class OccasionsMainNeoForge {
                 )
         );
 
-        OCCASIONS_DATA = ATTACHMENT_TYPES.register("occasions", () -> AttachmentType
+        DeferredRegister<AttachmentType<?>> attachmentTypes = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, OccasionsMain.MOD_ID);
+        attachmentTypes.register(modBus);
+        OCCASIONS_DATA = attachmentTypes.register("occasions", () -> AttachmentType
                 .builder(() -> OccasionsData.EMPTY)
                 .serialize(OccasionsData.CODEC)
                 .sync(OccasionsData.STREAM_CODEC).build()
