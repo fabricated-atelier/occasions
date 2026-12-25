@@ -8,6 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
+import org.joml.Vector4f;
 
 public record OccasionEntry(Holder<OccasionType> type, long startTime, long duration) {
     public static final Codec<OccasionEntry> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -43,14 +44,22 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         return time >= this.startTime && time < this.getEndTime();
     }
 
+    public boolean isActive(double time) {
+        return time >= this.startTime && time < this.getEndTime();
+    }
+
     public boolean intersectsWith(OccasionEntry other) {
         return this.startTime < other.getEndTime() && other.startTime < this.getEndTime();
     }
 
     public double getNormalizedProgress(long time) {
-        if (!this.isActive(time)) return -1;
         if (this.duration <= 1) return 1;
-        return (time - this.startTime) / (this.duration - 1.0);
+        return Math.clamp((time - this.startTime) / (this.duration - 1.0), 0, 1);
+    }
+
+    public double getNormalizedProgress(double time) {
+        if (this.duration <= 1) return 1;
+        return Math.clamp((time - this.startTime) / (this.duration - 1.0), 0, 1);
     }
 
     public void onStart(Level level) {
@@ -65,4 +74,7 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         this.getType().onFinish(level, this);
     }
 
+    public void adjustFogColor(Level level, Vector4f originalColor, float partialTicks) {
+        this.getType().adjustFogColor(level, this, originalColor, partialTicks);
+    }
 }

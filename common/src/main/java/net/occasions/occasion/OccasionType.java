@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
+import org.joml.Vector4f;
 
 public abstract class OccasionType {
     public static final Codec<Holder<OccasionType>> CODEC =
@@ -30,4 +31,7 @@ public abstract class OccasionType {
     public abstract void onActiveServerTick(Level level, OccasionEntry entry);
 
     public abstract void onFinish(Level level, OccasionEntry entry);
+
+    public void adjustFogColor(Level level, OccasionEntry entry, Vector4f color, float partialTicks) {
+    }
 }

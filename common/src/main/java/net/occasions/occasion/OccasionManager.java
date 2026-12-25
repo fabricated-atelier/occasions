@@ -14,7 +14,7 @@ public class OccasionManager {
     private OccasionManager() {
     }
 
-    public static OccasionsData getData(ServerLevel level) {
+    public static OccasionsData getData(Level level) {
         return Services.PLATFORM.getOccasions(level);
     }
 
@@ -26,6 +26,7 @@ public class OccasionManager {
         return getData(level).entries().size();
     }
 
+    @SuppressWarnings("unused")
     public static boolean isEmpty(ServerLevel level) {
         return getData(level).entries().isEmpty();
     }
@@ -47,7 +48,7 @@ public class OccasionManager {
         return Optional.empty();
     }
 
-    public static Optional<OccasionEntry> getActiveEntry(ServerLevel level, OccasionsData data) {
+    public static Optional<OccasionEntry> getActiveEntry(Level level, OccasionsData data) {
         return getActiveEntry(data, level.getGameTime());
     }
 

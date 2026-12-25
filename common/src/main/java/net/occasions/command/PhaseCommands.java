@@ -129,9 +129,9 @@ public class PhaseCommands implements CommandProvider {
         throw ERROR_NO_ENTRY.create();
     }
 
-    private static int printAllDimension(CommandContext<CommandSourceStack> context, ServerLevel dimension) throws CommandSyntaxException {
-        context.getSource().sendSystemMessage(Component.literal("executed command is in development"));
-        List<OccasionEntry> entries = OccasionManager.getFilteredEntries(dimension, occasionEntry -> occasionEntry.getType().isAllowedIn(dimension));
+    private static int printAllDimension(CommandContext<CommandSourceStack> context, @Nullable ServerLevel dimension) throws CommandSyntaxException {
+        ServerLevel level = dimension != null ? dimension : context.getSource().getLevel();
+        List<OccasionEntry> entries = OccasionManager.getFilteredEntries(level, occasionEntry -> occasionEntry.getType().isAllowedIn(level));
         if (entries.isEmpty()) throw ERROR_NO_ENTRY.create();
         context.getSource().sendSuccess(() -> Component.translatable("commands.occasions.print.header", entries.size()), false);
 
