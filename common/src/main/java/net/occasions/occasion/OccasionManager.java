@@ -6,7 +6,6 @@ import net.occasions.platform.Services;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -63,23 +62,26 @@ public class OccasionManager {
 
     public static void tick(ServerLevel level) {
         OccasionsData data = getData(level);
+        long time = level.getGameTime();
         Optional<OccasionEntry> activeEntry = getActiveEntry(level, data);
         Optional<OccasionEntry> previousEntry = data.previous();
 
-        if (!Objects.equals(previousEntry, activeEntry)) {
-            previousEntry.ifPresent(occasionEntry -> occasionEntry.onFinish(level));
-            activeEntry.ifPresent(occasionEntry -> occasionEntry.onStart(level));
-        }
-
         List<OccasionEntry> remainingEntries = new ArrayList<>();
         for (OccasionEntry entry : data.entries()) {
-            if (entry.isActive(level.getGameTime())) {
+            if (time < entry.getEndTime()) {
                 remainingEntries.add(entry);
             }
         }
+
         OccasionsData newData = new OccasionsData(remainingEntries, activeEntry);
         if (!data.equals(newData)) {
             setData(level, newData);
         }
+
+        if (!previousEntry.equals(activeEntry)) {
+            previousEntry.ifPresent(entry -> entry.onFinish(level));
+            activeEntry.ifPresent(entry -> entry.onStart(level));
+        }
+        activeEntry.ifPresent(entry -> entry.onActiveTick(level));
     }
 }

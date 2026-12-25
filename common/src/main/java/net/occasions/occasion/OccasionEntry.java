@@ -44,21 +44,17 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
     }
 
     public boolean isActive(long time) {
-        return time >= this.startTime && time <= this.startTime + this.duration;
+        return time >= this.startTime && time < this.getEndTime();
     }
 
     public boolean intersectsWith(OccasionEntry other) {
-        long endTimeSelf = this.startTime + this.duration;
-        long endTimeOther = other.startTime + other.duration;
-
-        return this.startTime < endTimeOther && other.startTime < endTimeSelf;
+        return this.startTime < other.getEndTime() && other.startTime < this.getEndTime();
     }
 
-    public double getNormalizedProgress(long currentTime) {
-        if (this.duration == 0) return 0;
-        if (currentTime < this.startTime || currentTime > this.startTime + this.duration) return -1;
-        long elapsedTime = Math.clamp(currentTime - this.startTime, 0, this.duration);
-        return (double) elapsedTime / this.duration;
+    public double getNormalizedProgress(long time) {
+        if (!this.isActive(time)) return -1;
+        if (this.duration <= 1) return 1;
+        return (time - this.startTime) / (this.duration - 1.0);
     }
 
     public void onStart(Level level) {
