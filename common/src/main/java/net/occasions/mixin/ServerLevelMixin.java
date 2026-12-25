@@ -25,7 +25,6 @@ public abstract class ServerLevelMixin extends Level implements WorldGenLevel, S
 
     @Inject(method = "tick", at = @At(value = "TAIL"))
     private void endLevelTick(BooleanSupplier haveTime, CallbackInfo ci) {
-        OccasionManager manager = OccasionManager.readPersistentData((ServerLevel) (Object) this);
-        manager.tick(this);
+        OccasionManager.tick((ServerLevel) (Object) this);
     }
 }

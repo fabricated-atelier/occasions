@@ -4,31 +4,34 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import net.neoforged.neoforge.registries.*;
 import net.occasions.OccasionsMain;
 import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
-import net.occasions.network.packet.SyncOccasionS2CPayload;
+import net.occasions.occasion.OccasionsData;
+
+import java.util.function.Supplier;
 
 @Mod(OccasionsMain.MOD_ID)
 public class OccasionsMainNeoForge {
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, OccasionsMain.MOD_ID);
+
+    public static Supplier<AttachmentType<OccasionsData>> OCCASIONS_DATA;
+
 
     public OccasionsMainNeoForge(IEventBus modBus) {
         OccasionsMain.init();
 
         modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
                 event.registrar("1").optional().playToClient(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC)
-        );
-        modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
-                event.registrar("1").optional().playToClient(SyncOccasionS2CPayload.TYPE, SyncOccasionS2CPayload.STREAM_CODEC)
         );
 
         NeoForge.EVENT_BUS.addListener(AddServerReloadListenersEvent.class, event -> {
@@ -80,6 +83,11 @@ public class OccasionsMainNeoForge {
                         }
                 )
         );
-    }
 
+        OCCASIONS_DATA = ATTACHMENT_TYPES.register("occasions", () -> AttachmentType
+                .builder(() -> OccasionsData.EMPTY)
+                .serialize(OccasionsData.CODEC)
+                .sync(OccasionsData.STREAM_CODEC).build()
+        );
+    }
 }

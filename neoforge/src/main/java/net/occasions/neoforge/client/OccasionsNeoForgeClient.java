@@ -14,7 +14,6 @@ import net.occasions.OccasionsMain;
 import net.occasions.client.ModifierBorderOverlay;
 import net.occasions.network.packet.ModifierSyncClientPacket;
 import net.occasions.network.packet.ModifierSyncPayload;
-import net.occasions.network.packet.SyncOccasionS2CPayload;
 
 @Mod(value = OccasionsMain.MOD_ID, dist = Dist.CLIENT)
 public class OccasionsNeoForgeClient {
@@ -23,11 +22,6 @@ public class OccasionsNeoForgeClient {
         modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
                 event.register(ModifierSyncPayload.TYPE, (payload, context) ->
                         ModifierSyncClientPacket.handleModifierSync(payload)
-                )
-        );
-        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
-                event.register(SyncOccasionS2CPayload.TYPE, (payload, context) ->
-                        payload.apply()
                 )
         );
 

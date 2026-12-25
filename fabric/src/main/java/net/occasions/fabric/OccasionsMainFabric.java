@@ -1,6 +1,9 @@
 package net.occasions.fabric;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
@@ -15,17 +18,17 @@ import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
-import net.occasions.network.packet.SyncOccasionS2CPayload;
 import net.occasions.occasion.OccasionType;
+import net.occasions.occasion.OccasionsData;
 
 public class OccasionsMainFabric implements ModInitializer {
+    public static AttachmentType<OccasionsData> OCCASIONS_DATA;
 
     @Override
     public void onInitialize() {
         OccasionsMain.init();
 
         PayloadTypeRegistry.clientboundPlay().register(ModifierSyncPayload.TYPE, ModifierSyncPayload.STREAM_CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(SyncOccasionS2CPayload.TYPE, SyncOccasionS2CPayload.STREAM_CODEC);
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
                 ModifierLoader.ID,
@@ -59,6 +62,12 @@ public class OccasionsMainFabric implements ModInitializer {
                             holder.entry().register(dispatcher, buildContext, selection)
                     );
                 }
+        );
+
+        OCCASIONS_DATA = AttachmentRegistry.create(OccasionsMain.identifierOf("occasions"), builder -> builder
+                .initializer(() -> OccasionsData.EMPTY)
+                .persistent(OccasionsData.CODEC.codec())
+                .syncWith(OccasionsData.STREAM_CODEC, AttachmentSyncPredicate.all())
         );
     }
 }

@@ -7,6 +7,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
+import net.occasions.OccasionsMain;
 
 public record OccasionEntry(Holder<OccasionType> type, long startTime, long duration) {
     public static final Codec<OccasionEntry> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -17,11 +18,22 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, OccasionEntry> STREAM_CODEC = StreamCodec.composite(
-            OccasionType.STREAM_CODEC, occasionEntry -> Holder.direct(occasionEntry.getType()),
+            OccasionType.STREAM_CODEC, OccasionEntry::type,
             ByteBufCodecs.LONG, OccasionEntry::startTime,
             ByteBufCodecs.LONG, OccasionEntry::duration,
             OccasionEntry::new
     );
+
+    public static OccasionEntry of(Level level, OccasionType type, long startTime, long duration) {
+        Holder<OccasionType> holder = level.registryAccess()
+                .lookupOrThrow(OccasionsMain.OCCASIONS_REGISTRY_KEY)
+                .wrapAsHolder(type);
+        return new OccasionEntry(holder, startTime, duration);
+    }
+
+    public static OccasionEntry of(Level level, OccasionType type, long duration) {
+        return of(level, type, level.getGameTime(), duration);
+    }
 
     public OccasionType getType() {
         return type.value();
