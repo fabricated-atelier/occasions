@@ -6,6 +6,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
 
@@ -18,11 +19,15 @@ public abstract class OccasionType {
 
     public abstract OccasionGrade getGrade();
 
+    public boolean isAllowedIn(ServerLevel level) {
+        return level.dimension().equals(ServerLevel.OVERWORLD);
+    }
+
     public abstract int getDefaultDuration();
 
     public abstract void onStart(Level level, OccasionEntry entry);
 
-    public abstract void onActiveTick(Level level, OccasionEntry entry);
+    public abstract void onActiveServerTick(Level level, OccasionEntry entry);
 
     public abstract void onFinish(Level level, OccasionEntry entry);
 }

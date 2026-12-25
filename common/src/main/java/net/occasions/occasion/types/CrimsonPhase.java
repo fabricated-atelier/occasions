@@ -1,6 +1,7 @@
 package net.occasions.occasion.types;
 
 import net.minecraft.world.level.Level;
+import net.occasions.OccasionsMain;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
@@ -24,8 +25,8 @@ public class CrimsonPhase extends OccasionType {
     }
 
     @Override
-    public void onActiveTick(Level level, OccasionEntry entry) {
-
+    public void onActiveServerTick(Level level, OccasionEntry entry) {
+        OccasionsMain.LOGGER.info("Tick");
     }
 
     @Override

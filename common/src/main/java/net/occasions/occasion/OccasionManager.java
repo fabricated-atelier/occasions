@@ -14,25 +14,41 @@ public class OccasionManager {
     private OccasionManager() {
     }
 
-    private static OccasionsData getData(ServerLevel level) {
-        return Services.PLATFORM.getOccasions(level.getServer().overworld());
+    public static OccasionsData getData(ServerLevel level) {
+        return Services.PLATFORM.getOccasions(level);
     }
 
     private static void setData(ServerLevel level, OccasionsData data) {
         Services.PLATFORM.setOccasions(level.getServer().overworld(), data);
     }
 
-    public static Optional<OccasionEntry> getPreviousEntry(Level level) {
-        return Services.PLATFORM.getOccasions(level).previous();
+    public static int size(ServerLevel level) {
+        return getData(level).entries().size();
     }
 
-    private static Optional<OccasionEntry> getActiveEntry(ServerLevel level, OccasionsData data) {
+    public static boolean isEmpty(ServerLevel level) {
+        return getData(level).entries().isEmpty();
+    }
+
+    public static List<OccasionEntry> getFilteredEntries(ServerLevel level, Predicate<OccasionEntry> filter) {
+        List<OccasionEntry> result = new ArrayList<>();
+        for (OccasionEntry entry : getData(level).entries()) {
+            if (filter.test(entry)) result.add(entry);
+        }
+        return result;
+    }
+
+    public static Optional<OccasionEntry> getActiveEntry(OccasionsData data, long time) {
         for (OccasionEntry entry : data.entries()) {
-            if (entry.isActive(level.getGameTime())) {
+            if (entry.isActive(time)) {
                 return Optional.of(entry);
             }
         }
         return Optional.empty();
+    }
+
+    public static Optional<OccasionEntry> getActiveEntry(ServerLevel level, OccasionsData data) {
+        return getActiveEntry(data, level.getGameTime());
     }
 
     public static boolean add(ServerLevel level, OccasionEntry entry) {
@@ -56,7 +72,7 @@ public class OccasionManager {
         return true;
     }
 
-    public void clear(ServerLevel level) {
+    public static void clear(ServerLevel level) {
         setData(level, OccasionsData.EMPTY);
     }
 

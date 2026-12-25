@@ -22,7 +22,7 @@ public class MaroonPhase extends OccasionType {
     }
 
     @Override
-    public void onActiveTick(Level level, OccasionEntry entry) {
+    public void onActiveServerTick(Level level, OccasionEntry entry) {
 
     }
 

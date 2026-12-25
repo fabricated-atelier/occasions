@@ -31,10 +31,6 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         return new OccasionEntry(holder, startTime, duration);
     }
 
-    public static OccasionEntry of(Level level, OccasionType type, long duration) {
-        return of(level, type, level.getGameTime(), duration);
-    }
-
     public OccasionType getType() {
         return type.value();
     }
@@ -62,7 +58,7 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
     }
 
     public void onActiveTick(Level level) {
-        this.getType().onActiveTick(level, this);
+        this.getType().onActiveServerTick(level, this);
     }
 
     public void onFinish(Level level) {
