@@ -9,7 +9,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
-import org.joml.Vector4f;
+import net.occasions.occasion.data.FogSettings;
+import net.occasions.occasion.data.SkySettings;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class OccasionType {
     public static final Codec<Holder<OccasionType>> CODEC =
@@ -32,6 +34,13 @@ public abstract class OccasionType {
 
     public abstract void onFinish(Level level, OccasionEntry entry);
 
-    public void adjustFogColor(Level level, OccasionEntry entry, Vector4f color, float partialTicks) {
+    @Nullable
+    public FogSettings adjustFogSettings(Level level, OccasionEntry entry, FogSettings original, float partialTicks) {
+        return null;
+    }
+
+    @Nullable
+    public SkySettings adjustSkySettings(Level level, OccasionEntry entry, SkySettings original, float partialTicks) {
+        return null;
     }
 }

@@ -8,7 +8,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
-import org.joml.Vector4f;
+import net.occasions.occasion.data.FogSettings;
+import net.occasions.occasion.data.SkySettings;
+import org.jetbrains.annotations.Nullable;
 
 public record OccasionEntry(Holder<OccasionType> type, long startTime, long duration) {
     public static final Codec<OccasionEntry> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -52,6 +54,7 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         return this.startTime < other.getEndTime() && other.startTime < this.getEndTime();
     }
 
+    @SuppressWarnings("unused")
     public double getNormalizedProgress(long time) {
         if (this.duration <= 1) return 1;
         return Math.clamp((time - this.startTime) / (this.duration - 1.0), 0, 1);
@@ -74,7 +77,13 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
         this.getType().onFinish(level, this);
     }
 
-    public void adjustFogColor(Level level, Vector4f originalColor, float partialTicks) {
-        this.getType().adjustFogColor(level, this, originalColor, partialTicks);
+    @Nullable
+    public FogSettings adjustFogSettings(Level level, FogSettings original, float partialTicks) {
+        return this.getType().adjustFogSettings(level, this, original, partialTicks);
+    }
+
+    @Nullable
+    public SkySettings adjustSkySettings(Level level, SkySettings original, float partialTicks) {
+        return this.getType().adjustSkySettings(level, this, original, partialTicks);
     }
 }
