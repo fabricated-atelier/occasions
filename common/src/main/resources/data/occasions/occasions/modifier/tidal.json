@@ -1,0 +1,68 @@
+{
+  "entities": "#occasions:modifier/tidal",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "color": "#2A8FA8",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/tidal",
+  "effects": {
+    "tick": [
+      {
+        "interval": 100,
+        "effect": {
+          "type": "occasions:aura",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 6,
+            "per_level_above_first": 1
+          },
+          "line_of_sight": true,
+          "effect": {
+            "type": "occasions:push",
+            "horizontal": {
+              "type": "minecraft:linear",
+              "base": -0.7,
+              "per_level_above_first": -0.1
+            },
+            "vertical": 0.25
+          }
+        }
+      }
+    ],
+    "post_hurt": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:damage_source_properties",
+          "predicate": {
+            "is_direct": true
+          }
+        },
+        "effect": {
+          "type": "occasions:push",
+          "horizontal": {
+            "type": "minecraft:linear",
+            "base": 0.5,
+            "per_level_above_first": 0.1
+          },
+          "vertical": 0.2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "entities": "#occasions:modifier/ironclad",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "color": "#A9A9B0",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/ironclad",
+  "attributes": [
+    {
+      "attribute": "minecraft:movement_speed",
+      "operation": "add_multiplied_base",
+      "amount": -0.15
+    }
+  ],
+  "effects": {
+    "tick": [
+      {
+        "interval": 20,
+        "effect": {
+          "type": "occasions:apply_mob_effect",
+          "to_apply": "minecraft:resistance",
+          "min_duration": 3,
+          "max_duration": 3,
+          "min_amplifier": {
+            "type": "minecraft:lookup",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            "fallback": 2
+          },
+          "max_amplifier": {
+            "type": "minecraft:lookup",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            "fallback": 2
+          },
+          "show_particles": false
+        }
+      }
+    ]
+  }
+}

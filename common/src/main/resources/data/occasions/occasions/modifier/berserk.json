@@ -1,5 +1,5 @@
 {
-  "entities": "#minecraft:zombies",
+  "entities": "#occasions:zombies",
   "max_level": 5,
   "level_weight": {
     "type": "minecraft:lookup",
@@ -22,6 +22,15 @@
   "loot_table": "occasions:modifier/berserk",
   "attributes": [
     {
+      "attribute": "minecraft:attack_damage",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 1,
+        "per_level_above_first": 0.5
+      }
+    },
+    {
       "attribute": "minecraft:armor",
       "operation": "add_value",
       "amount": {
@@ -41,27 +50,6 @@
     }
   ],
   "effects": {
-    "post_attack": [
-      {
-        "affected": "other",
-        "requirements": {
-          "type": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        "effect": {
-          "type": "minecraft:apply_mob_effect",
-          "to_apply": "minecraft:slowness",
-          "min_duration": 3,
-          "max_duration": 3,
-          "min_amplifier": 0,
-          "max_amplifier": {
-            "type": "minecraft:linear",
-            "base": 0,
-            "per_level_above_first": 0.25
-          }
-        }
-      }
-    ],
     "tick": [
       {
         "interval": 40,
