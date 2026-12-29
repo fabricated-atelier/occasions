@@ -16,6 +16,7 @@ import net.minecraft.server.packs.PackType;
 import net.occasions.OccasionsMain;
 import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
+import net.occasions.data.OccasionSettingsLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 import net.occasions.occasion.OccasionType;
@@ -34,6 +35,7 @@ public class OccasionsMainFabric implements ModInitializer {
                 ModifierLoader.ID,
                 new ModifierLoader(state -> state.get(ResourceLoader.REGISTRY_LOOKUP_KEY))
         );
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(OccasionSettingsLoader.ID, new OccasionSettingsLoader());
         MappedRegistry<OccasionType> occasionRegistry = FabricRegistryBuilder.create(OccasionsMain.OCCASIONS_REGISTRY_KEY)
                 .attribute(RegistryAttribute.MODDED)
                 .attribute(RegistryAttribute.SYNCED)

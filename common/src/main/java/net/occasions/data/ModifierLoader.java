@@ -3,6 +3,7 @@ package net.occasions.data;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
@@ -12,6 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.occasions.OccasionsMain;
+import net.occasions.occasion.OccasionType;
 
 import java.io.Reader;
 import java.util.ArrayList;
@@ -72,11 +74,11 @@ public class ModifierLoader implements PreparableReloadListener {
         return modifiers;
     }
 
-    public static Optional<Identifier> pickModifier(EntityType<?> type, RandomSource random) {
+    public static Optional<Identifier> pickModifier(EntityType<?> type, Optional<Holder<OccasionType>> occasion, RandomSource random) {
         List<Map.Entry<Identifier, Modifier>> candidates = new ArrayList<>();
         int totalWeight = 0;
         for (Map.Entry<Identifier, Modifier> entry : modifiers.entrySet()) {
-            if (entry.getValue().canApplyTo(type)) {
+            if (entry.getValue().canApplyTo(type, occasion)) {
                 candidates.add(entry);
                 totalWeight += entry.getValue().weight();
             }

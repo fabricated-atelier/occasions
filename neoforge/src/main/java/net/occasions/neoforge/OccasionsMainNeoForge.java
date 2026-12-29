@@ -13,6 +13,7 @@ import net.neoforged.neoforge.registries.*;
 import net.occasions.OccasionsMain;
 import net.occasions.command.util.CommandProvider;
 import net.occasions.data.ModifierLoader;
+import net.occasions.data.OccasionSettingsLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 import net.occasions.occasion.OccasionsData;
@@ -34,6 +35,7 @@ public class OccasionsMainNeoForge {
         NeoForge.EVENT_BUS.addListener(AddServerReloadListenersEvent.class, event -> {
             HolderLookup.Provider registries = event.getServerResources().getRegistryLookup();
             event.addListener(ModifierLoader.ID, new ModifierLoader(_ -> registries));
+            event.addListener(OccasionSettingsLoader.ID, new OccasionSettingsLoader());
         });
         modBus.addListener(NewRegistryEvent.class, event ->
                 event.register(

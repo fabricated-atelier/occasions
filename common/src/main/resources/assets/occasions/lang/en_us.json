@@ -45,5 +45,6 @@
   "commands.occasions.modifier.info.persistent": "Will not despawn",
   "commands.occasions.modifier.list.header": "Modifiers found: %s",
   "commands.occasions.modifier.list.entry": "%s | Weight: %s | Max Level: %s",
-  "commands.occasions.modifier.list.entry_chance": "%s | Weight: %s | Max Level: %s | Chance: %s%%"
+  "commands.occasions.modifier.list.entry_chance": "%s | Weight: %s | Max Level: %s | Chance: %s%%",
+  "commands.occasions.modifier.list.occasions": " | Only during: %s"
 }

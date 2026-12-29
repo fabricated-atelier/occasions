@@ -37,6 +37,9 @@ import net.occasions.data.ModifierLoader;
 import net.occasions.modifier.ModifierInstance;
 import net.occasions.modifier.Modifiers;
 import net.occasions.network.ModifierSync;
+import net.occasions.occasion.OccasionEntry;
+import net.occasions.occasion.OccasionManager;
+import net.occasions.occasion.OccasionType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
@@ -45,6 +48,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static net.minecraft.commands.Commands.argument;
@@ -131,7 +135,8 @@ public class ModifierCommands implements CommandProvider {
         CommandSourceStack source = context.getSource();
         Holder.Reference<EntityType<?>> type = ResourceArgument.getSummonableEntityType(context, "entity");
         RandomSource random = source.getLevel().getRandom();
-        Identifier id = requestedId != null ? requestedId : ModifierLoader.pickModifier(type.value(), random).orElseThrow(() -> ERROR_NONE_FITTING.create(type.value().getDescription()));
+        Optional<Holder<OccasionType>> occasion = OccasionManager.getActiveEntry(source.getLevel(), OccasionManager.getData(source.getLevel())).map(OccasionEntry::type);
+        Identifier id = requestedId != null ? requestedId : ModifierLoader.pickModifier(type.value(), occasion, random).orElseThrow(() -> ERROR_NONE_FITTING.create(type.value().getDescription()));
         Modifier modifier = getModifier(id, level);
         if (!modifier.supports(type.value())) {
             throw ERROR_UNSUPPORTED.create(id, type.value().getDescription());
@@ -213,15 +218,16 @@ public class ModifierCommands implements CommandProvider {
         if (ids.isEmpty()) {
             throw type == null ? ERROR_EMPTY.create() : ERROR_NONE_FITTING.create(type.getDescription());
         }
-        int totalWeight = ids.stream().mapToInt(id -> ModifierLoader.allModifiers().get(id).weight()).sum();
+        Optional<Holder<OccasionType>> occasion = OccasionManager.getActiveEntry(source.getLevel(), OccasionManager.getData(source.getLevel())).map(OccasionEntry::type);
+        int totalWeight = ids.stream().map(ModifierLoader.allModifiers()::get).filter(modifier -> modifier.canAppearDuring(occasion)).mapToInt(Modifier::weight).sum();
         source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.header", ids.size()), false);
         for (Identifier id : ids) {
             Modifier modifier = ModifierLoader.allModifiers().get(id);
             if (type == null) {
-                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry", idComponent(id, modifier), modifier.weight(), modifier.maxLevel()), false);
+                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry", idComponent(id, modifier), modifier.weight(), modifier.maxLevel()).append(occasionsComponent(modifier)), false);
             } else {
-                String chance = String.format(Locale.ROOT, "%.1f", totalWeight > 0 ? modifier.weight() * 100.0F / totalWeight : 0.0F);
-                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry_chance", idComponent(id, modifier), modifier.weight(), modifier.maxLevel(), chance), false);
+                String chance = String.format(Locale.ROOT, "%.1f", totalWeight > 0 && modifier.canAppearDuring(occasion) ? modifier.weight() * 100.0F / totalWeight : 0.0F);
+                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry_chance", idComponent(id, modifier), modifier.weight(), modifier.maxLevel(), chance).append(occasionsComponent(modifier)), false);
             }
         }
         return ids.size();
@@ -246,6 +252,12 @@ public class ModifierCommands implements CommandProvider {
 
     private static Component idComponent(Identifier id, Modifier modifier) {
         return Component.literal(id.toString()).withColor(modifier.color());
+    }
+
+    private static Component occasionsComponent(Modifier modifier) {
+        return modifier.occasions()
+                .map(occasions -> Component.translatable("commands.occasions.modifier.list.occasions", occasions.stream().map(Holder::getRegisteredName).collect(Collectors.joining(", "))))
+                .orElseGet(Component::empty);
     }
 
     private static Component attributeComponent(Holder<Attribute> attribute, AttributeModifier modifier) {

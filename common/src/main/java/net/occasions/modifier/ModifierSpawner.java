@@ -1,5 +1,6 @@
 package net.occasions.modifier;
 
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -7,9 +8,15 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.occasions.config.OccasionsConfig;
 import net.occasions.data.ModifierLoader;
+import net.occasions.data.OccasionSettings;
+import net.occasions.data.OccasionSettingsLoader;
 import net.occasions.init.ConfigInit;
+import net.occasions.occasion.OccasionEntry;
+import net.occasions.occasion.OccasionManager;
+import net.occasions.occasion.OccasionType;
 
 import java.util.Locale;
+import java.util.Optional;
 
 public class ModifierSpawner {
 
@@ -23,10 +30,12 @@ public class ModifierSpawner {
             return;
         }
         RandomSource random = accessor.getRandom();
-        if (random.nextFloat() >= config.modifierChance) {
+        Optional<Holder<OccasionType>> occasion = OccasionManager.getActiveEntry(level, OccasionManager.getData(level)).map(OccasionEntry::type);
+        float chance = occasion.flatMap(OccasionSettingsLoader::getSettings).flatMap(OccasionSettings::modifierChance).orElse(config.modifierChance);
+        if (random.nextFloat() >= chance) {
             return;
         }
-        ModifierLoader.pickModifier(mob.getType(), random).ifPresent(id -> ModifierLoader.getModifier(id).ifPresent(modifier -> {
+        ModifierLoader.pickModifier(mob.getType(), occasion, random).ifPresent(id -> ModifierLoader.getModifier(id).ifPresent(modifier -> {
             int modifierLevel = modifier.rollLevel(random);
             Modifiers.apply(mob, id, modifier, modifierLevel);
             // OccasionsMain.LOGGER.debug("Rolled modifier {} level {} for {} ({})", id, modifierLevel, BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()), reason);
