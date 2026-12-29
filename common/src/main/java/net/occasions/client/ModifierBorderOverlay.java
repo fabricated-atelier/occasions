@@ -19,7 +19,7 @@ public class ModifierBorderOverlay {
     public static final Identifier ID = OccasionsMain.identifierOf("modifier_border");
 
     private static final Identifier TEXTURE = OccasionsMain.identifierOf("textures/misc/modifier_outline.png");
-    private static final float FADE_SPEED = 0.15F;
+    private static final float FADE_SPEED = 0.25F;
 
     private static float intensity;
     private static float previousIntensity;

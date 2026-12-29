@@ -49,12 +49,18 @@
       {
         "interval": 40,
         "effect": {
-          "type": "minecraft:apply_mob_effect",
-          "to_apply": "minecraft:speed",
-          "min_duration": 3,
-          "max_duration": 3,
-          "min_amplifier": 0,
-          "max_amplifier": 0
+          "type": "occasions:aura",
+          "radius": 8,
+          "entities": "#minecraft:zombies",
+          "effect": {
+            "type": "occasions:apply_mob_effect",
+            "to_apply": "minecraft:speed",
+            "min_duration": 3,
+            "max_duration": 3,
+            "min_amplifier": 0,
+            "max_amplifier": 0,
+            "show_particles": false
+          }
         }
       }
     ]

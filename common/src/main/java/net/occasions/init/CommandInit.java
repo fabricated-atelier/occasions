@@ -1,6 +1,7 @@
 package net.occasions.init;
 
 import net.occasions.OccasionsMain;
+import net.occasions.command.ModifierCommands;
 import net.occasions.command.PhaseCommands;
 import net.occasions.command.util.CommandProvider;
 import net.occasions.util.IdentifierHolder;
@@ -13,6 +14,7 @@ public interface CommandInit {
     List<IdentifierHolder<? extends CommandProvider>> ALL = new ArrayList<>();
 
     IdentifierHolder<PhaseCommands> PHASE = registerHolder("phase", new PhaseCommands());
+    IdentifierHolder<ModifierCommands> MODIFIER = registerHolder("modifier", new ModifierCommands());
 
     @SuppressWarnings("SameParameterValue")
     private static <T extends CommandProvider> IdentifierHolder<T> registerHolder(String name, T commands) {

@@ -4,17 +4,18 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
 import net.occasions.OccasionsMain;
+import net.occasions.modifier.ModifierInstance;
 
-public record ModifierSyncPayload(int entityId, Identifier modifier, int level, int color) implements CustomPacketPayload {
+import java.util.Optional;
+
+public record ModifierSyncPayload(int entityId, Optional<ModifierInstance> modifier, int color) implements CustomPacketPayload {
 
     public static final Type<ModifierSyncPayload> TYPE = new Type<>(OccasionsMain.identifierOf("modifier_sync"));
 
     public static final StreamCodec<ByteBuf, ModifierSyncPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, ModifierSyncPayload::entityId,
-            Identifier.STREAM_CODEC, ModifierSyncPayload::modifier,
-            ByteBufCodecs.VAR_INT, ModifierSyncPayload::level,
+            ByteBufCodecs.optional(ModifierInstance.STREAM_CODEC), ModifierSyncPayload::modifier,
             ByteBufCodecs.INT, ModifierSyncPayload::color,
             ModifierSyncPayload::new
     );

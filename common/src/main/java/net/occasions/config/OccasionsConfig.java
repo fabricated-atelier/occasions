@@ -27,10 +27,19 @@ public class OccasionsConfig implements ConfigData {
     public List<String> dimensions = new ArrayList<>(List.of("minecraft:overworld"));
 
     @ConfigEntry.Gui.Tooltip
+    public boolean nametag = false;
+
+    @ConfigEntry.Gui.Tooltip
     public int borderDistance = 12;
 
     @ConfigEntry.Gui.Tooltip
     public float tintStrength = 0.15F;
+
+    @ConfigEntry.Gui.Tooltip
+    public float overlayStrength = 0.4F;
+
+    @ConfigEntry.Gui.Tooltip
+    public float overlaySpeed = 0.15F;
 
     @Override
     public void validatePostLoad() {
@@ -38,6 +47,8 @@ public class OccasionsConfig implements ConfigData {
         this.minimumDay = Math.max(this.minimumDay, 0);
         this.borderDistance = Math.clamp(this.borderDistance, 0, 64);
         this.tintStrength = Math.clamp(this.tintStrength, 0.0F, 1.0F);
+        this.overlayStrength = Math.clamp(this.overlayStrength, 0.0F, 1.0F);
+        this.overlaySpeed = Math.clamp(this.overlaySpeed, 0.0F, 10.0F);
         if (this.spawnReasons == null) {
             this.spawnReasons = new ArrayList<>();
         }

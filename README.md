@@ -195,20 +195,26 @@ All vanilla enchantment entity effects can be used, they work the same way as in
 - `minecraft:set_block_properties`
 - `minecraft:spawn_particles`
 - `minecraft:summon_entity`
+- `occasions:apply_mob_effect`: same as `minecraft:apply_mob_effect` with an additional `show_particles`
 - `occasions:aura`: applies a nested effect to all fitting entities around the affected entity
+
+`occasions:apply_mob_effect` has the same fields as the vanilla one and can include:
+- show_particles (boolean): `false` hides the particles of the status effect, default `true`
 
 An aura requires:
 - radius (level based value): radius in blocks around the affected entity
 - effect: the effect which gets applied to every entity inside the radius
 
 An aura can include:
-- targets (string): which entities get affected, default `players`
+- targets (string): which entities get affected, default `players` or `living` if `entities` is set
   - `players`: players which are not in creative or spectator mode
   - `monsters`: hostile mobs
   - `mobs`: all mobs
   - `living`: all living entities
+- entities: one entity type, a list of entity types or an entity type tag starting with `#`, only these entities get affected
+- include_self (boolean): `true` also affects the modified mob itself, regardless of `targets` and `entities`, default `false`
 
-The modified mob itself is never affected by its own aura.
+If both `targets` and `entities` are set, an entity has to fit both.
 
 ```json
 "tick": [
@@ -221,14 +227,16 @@ The modified mob itself is never affected by its own aura.
         "base": 6,
         "per_level_above_first": 2
       },
-      "targets": "monsters",
+      "entities": "#minecraft:zombies",
+      "include_self": true,
       "effect": {
-        "type": "minecraft:apply_mob_effect",
+        "type": "occasions:apply_mob_effect",
         "to_apply": "minecraft:strength",
         "min_duration": 4,
         "max_duration": 4,
         "min_amplifier": 0,
-        "max_amplifier": 0
+        "max_amplifier": 0,
+        "show_particles": false
       }
     }
   }
@@ -260,3 +268,24 @@ The modified mob itself is never affected by its own aura.
 - `minecraft:water_movement_efficiency`
 
 The mob gets healed to its new max health after the attributes got added.
+
+### Commands
+
+`/occasions modifier summon entity [modifier] [level] [pos]`
+- Summon a mob with a modifier. Without a modifier, a random one which fits the mob gets picked by weight, without a level, a random level gets picked. The spawn settings of the config get ignored
+
+`/occasions modifier apply targets modifier [level]`
+- Give existing mobs a modifier and heal them to their max health. An existing modifier gets replaced, targets which do not fit the modifier get skipped
+
+`/occasions modifier clear targets`
+- Remove the modifier and its attributes from mobs. A mob which already killed a player still does not despawn
+
+`/occasions modifier info target`
+- Print the modifier, level and attributes of a mob and whether it can not despawn
+
+`/occasions modifier list [entity]`
+- Print all loaded modifiers with their weight and max level. With an entity, only the fitting modifiers and their chance to get picked get printed
+
+Modifiers with a `weight` of `0` never spawn naturally, but can still be used with `summon` and `apply`.  
+Modified mobs can also get selected in vanilla commands, for example to remove all berserk mobs:  
+`/kill @e[nbt={"occasions:modifier":{id:"occasions:berserk"}}]`

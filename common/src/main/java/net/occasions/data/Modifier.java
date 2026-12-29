@@ -28,7 +28,11 @@ public record Modifier(HolderSet<EntityType<?>> entities, int maxLevel, int weig
             LootTable.KEY_CODEC.optionalFieldOf("loot_table").forGetter(Modifier::lootTable)).apply(instance, Modifier::new));
 
     public boolean canApplyTo(EntityType<?> type) {
-        return this.weight > 0 && this.entities.contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type));
+        return this.weight > 0 && this.supports(type);
+    }
+
+    public boolean supports(EntityType<?> type) {
+        return this.entities.contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type));
     }
 
     // Start at lvl 1

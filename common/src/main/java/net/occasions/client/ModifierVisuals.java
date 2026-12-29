@@ -12,4 +12,8 @@ public class ModifierVisuals {
         }
         return ARGB.multiply(baseTint, ARGB.srgbLerp(strength, 0xFFFFFFFF, ARGB.opaque(color)));
     }
+
+    public static int overlayColor(int color) {
+        return ARGB.color(ConfigInit.CONFIG.overlayStrength, color);
+    }
 }
