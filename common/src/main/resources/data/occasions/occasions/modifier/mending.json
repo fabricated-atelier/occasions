@@ -1,0 +1,64 @@
+{
+  "entities": "#occasions:modifier/mending",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "color": "#F2A2B8",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/mending",
+  "effects": {
+    "tick": [
+      {
+        "interval": 40,
+        "effect": {
+          "type": "occasions:heal",
+          "amount": {
+            "type": "minecraft:linear",
+            "base": 1,
+            "per_level_above_first": 0.5
+          }
+        }
+      },
+      {
+        "interval": 40,
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "min": 4
+          }
+        },
+        "effect": {
+          "type": "occasions:aura",
+          "radius": 6,
+          "targets": "monsters",
+          "effect": {
+            "type": "occasions:heal",
+            "amount": 1
+          }
+        }
+      }
+    ]
+  }
+}

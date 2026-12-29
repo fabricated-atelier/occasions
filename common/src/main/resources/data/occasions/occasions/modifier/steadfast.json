@@ -1,0 +1,43 @@
+{
+  "entities": "#occasions:modifier/steadfast",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#6B5B4B",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/steadfast",
+  "attributes": [
+    {
+      "attribute": "minecraft:knockback_resistance",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 0.6,
+        "per_level_above_first": 0.1
+      }
+    },
+    {
+      "attribute": "minecraft:explosion_knockback_resistance",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 0.6,
+        "per_level_above_first": 0.1
+      }
+    }
+  ]
+}

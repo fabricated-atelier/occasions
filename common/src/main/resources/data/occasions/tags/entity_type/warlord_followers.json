@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#occasions:zombies",
+    "#occasions:skeletons",
+    "#minecraft:raiders",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:silverfish",
+    "minecraft:enderman",
+    "minecraft:phantom",
+    "minecraft:slime",
+    "minecraft:vex"
+  ]
+}

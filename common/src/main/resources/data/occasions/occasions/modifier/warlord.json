@@ -1,0 +1,77 @@
+{
+  "entities": "#occasions:modifier/warlord",
+  "max_level": 3,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 3,
+  "occasions": "occasions:crimson_phase",
+  "color": "#E0B030",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "loot_table": "occasions:modifier/warlord",
+  "effects": {
+    "tick": [
+      {
+        "interval": 40,
+        "effect": {
+          "type": "occasions:aura",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 10,
+            "per_level_above_first": 2
+          },
+          "entities": "#occasions:warlord_followers",
+          "effect": {
+            "type": "minecraft:all_of",
+            "effects": [
+              {
+                "type": "occasions:apply_mob_effect",
+                "to_apply": "minecraft:strength",
+                "min_duration": 3,
+                "max_duration": 3,
+                "min_amplifier": {
+                  "type": "minecraft:lookup",
+                  "values": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "fallback": 1
+                },
+                "max_amplifier": {
+                  "type": "minecraft:lookup",
+                  "values": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "fallback": 1
+                },
+                "show_particles": false
+              },
+              {
+                "type": "occasions:apply_mob_effect",
+                "to_apply": "minecraft:resistance",
+                "min_duration": 3,
+                "max_duration": 3,
+                "min_amplifier": 0,
+                "max_amplifier": 0,
+                "show_particles": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "entities": "#occasions:modifier/frostbound",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#8FD3F4",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/frostbound",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "to_apply": "minecraft:slowness",
+          "min_duration": 3,
+          "max_duration": 3,
+          "min_amplifier": 0,
+          "max_amplifier": 0
+        }
+      }
+    ],
+    "tick": [
+      {
+        "interval": 20,
+        "effect": {
+          "type": "occasions:aura",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 4,
+            "per_level_above_first": 0.5
+          },
+          "line_of_sight": true,
+          "effect": {
+            "type": "occasions:apply_mob_effect",
+            "to_apply": "minecraft:slowness",
+            "min_duration": 2,
+            "max_duration": 2,
+            "min_amplifier": 0,
+            "max_amplifier": 0,
+            "show_particles": false
+          }
+        }
+      }
+    ]
+  }
+}

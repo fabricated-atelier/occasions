@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:zombie_villager",
+    "minecraft:drowned",
+    "minecraft:skeleton",
+    "minecraft:bogged",
+    "minecraft:parched"
+  ]
+}
