@@ -85,6 +85,12 @@ public class ModifierEvents {
         }
     }
 
+    public static int modifyExperience(LivingEntity entity, int experience) {
+        return Modifiers.get(entity)
+                .flatMap(instance -> ModifierLoader.getModifier(instance.id()).map(modifier -> experience + Math.max(Math.round(modifier.experience().calculate(instance.level())), 0)))
+                .orElse(experience);
+    }
+
     private static void withModifier(Mob mob, BiConsumer<ModifierInstance, Modifier> action) {
         Modifiers.get(mob).ifPresent(instance -> ModifierLoader.getModifier(instance.id()).ifPresent(modifier -> action.accept(instance, modifier)));
     }
