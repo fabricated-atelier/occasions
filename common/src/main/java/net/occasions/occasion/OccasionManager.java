@@ -52,10 +52,6 @@ public class OccasionManager {
         return getActiveEntry(data, level.getGameTime());
     }
 
-    public static Optional<OccasionType> getActiveType(Level level) {
-        return getActiveEntry(level, getData(level)).map(OccasionEntry::getType);
-    }
-
     public static boolean add(ServerLevel level, OccasionEntry entry) {
         OccasionsData data = getData(level);
         if (entry.duration() <= 0) return false;
