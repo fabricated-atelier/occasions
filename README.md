@@ -51,7 +51,7 @@ A modifier can include:
 
 ```json
 {
-  "entities": "#minecraft:zombies",
+  "entities": "#occasions:zombies",
   "max_level": 5,
   "level_weight": {
     "type": "minecraft:lookup",
@@ -67,6 +67,15 @@ A modifier can include:
   },
   "loot_table": "occasions:modifier/berserk",
   "attributes": [
+    {
+      "attribute": "minecraft:attack_damage",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 1,
+        "per_level_above_first": 0.5
+      }
+    },
     {
       "attribute": "minecraft:armor",
       "operation": "add_value",
@@ -87,27 +96,6 @@ A modifier can include:
     }
   ],
   "effects": {
-    "post_attack": [
-      {
-        "affected": "other",
-        "requirements": {
-          "type": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        "effect": {
-          "type": "minecraft:apply_mob_effect",
-          "to_apply": "minecraft:slowness",
-          "min_duration": 3,
-          "max_duration": 3,
-          "min_amplifier": 0,
-          "max_amplifier": {
-            "type": "minecraft:linear",
-            "base": 0,
-            "per_level_above_first": 0.25
-          }
-        }
-      }
-    ],
     "tick": [
       {
         "interval": 40,
@@ -132,7 +120,7 @@ A modifier can include:
 ```
 
 ##### Level Based Values
-Every attribute `amount`, `level_weight`, `experience`, the aura `radius` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
+Every attribute `amount`, `level_weight`, `experience`, the aura `radius`, the values of `occasions:heal` and `occasions:push` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
 enchantments. Level 1 always uses the `base` value.
 - plain number like `2.5`: same value on every level
 - `minecraft:linear`: `base` + `per_level_above_first` for each level above 1
@@ -278,9 +266,18 @@ All vanilla enchantment entity effects can be used, they work the same way as in
 - `minecraft:summon_entity`
 - `occasions:apply_mob_effect`: same as `minecraft:apply_mob_effect` with an additional `show_particles`
 - `occasions:aura`: applies a nested effect to all fitting entities around the affected entity
+- `occasions:heal`: heals the affected entity, also works on undead mobs
+- `occasions:push`: pushes the affected entity away from the modified mob, pulls it closer or tosses it up
 
 `occasions:apply_mob_effect` has the same fields as the vanilla one and can include:
 - show_particles (boolean): `false` hides the particles of the status effect, default `true`
+
+`occasions:heal` requires:
+- amount (level based value): health to heal, `2` is one heart
+
+`occasions:push` can include:
+- horizontal (level based value): strength away from the modified mob, a negative value pulls towards it, default `0`
+- vertical (level based value): strength upwards, default `0`
 
 An aura requires:
 - radius (level based value): radius in blocks around the affected entity
@@ -294,6 +291,7 @@ An aura can include:
   - `living`: all living entities
 - entities: one entity type, a list of entity types or an entity type tag starting with `#`, only these entities get affected
 - include_self (boolean): `true` also affects the modified mob itself, regardless of `targets` and `entities`, default `false`
+- line_of_sight (boolean): `true` only affects entities which are not behind blocks, default `false`
 
 If both `targets` and `entities` are set, an entity has to fit both.
 

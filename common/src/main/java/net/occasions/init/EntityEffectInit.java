@@ -5,6 +5,8 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.occasions.OccasionsMain;
 import net.occasions.effect.ApplyStatusEffect;
 import net.occasions.effect.AuraEffect;
+import net.occasions.effect.HealEffect;
+import net.occasions.effect.PushEffect;
 import net.occasions.util.IdentifierHolder;
 
 import java.util.ArrayList;
@@ -16,6 +18,8 @@ public interface EntityEffectInit {
 
     IdentifierHolder<MapCodec<AuraEffect>> AURA = register("aura", AuraEffect.CODEC);
     IdentifierHolder<MapCodec<ApplyStatusEffect>> APPLY_MOB_EFFECT = register("apply_mob_effect", ApplyStatusEffect.CODEC);
+    IdentifierHolder<MapCodec<PushEffect>> PUSH = register("push", PushEffect.CODEC);
+    IdentifierHolder<MapCodec<HealEffect>> HEAL = register("heal", HealEffect.CODEC);
 
     static <T extends EnchantmentEntityEffect> IdentifierHolder<MapCodec<T>> register(String name, MapCodec<T> effect) {
         IdentifierHolder<MapCodec<T>> holder = new IdentifierHolder<>(OccasionsMain.identifierOf(name), effect);

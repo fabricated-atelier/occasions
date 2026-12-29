@@ -19,13 +19,14 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 
-public record AuraEffect(LevelBasedValue radius, Optional<AuraTargets> targets, Optional<HolderSet<EntityType<?>>> entities, boolean includeSelf, EnchantmentEntityEffect effect) implements EnchantmentEntityEffect {
+public record AuraEffect(LevelBasedValue radius, Optional<AuraTargets> targets, Optional<HolderSet<EntityType<?>>> entities, boolean includeSelf, boolean lineOfSight, EnchantmentEntityEffect effect) implements EnchantmentEntityEffect {
 
     public static final MapCodec<AuraEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             LevelBasedValue.CODEC.fieldOf("radius").forGetter(AuraEffect::radius),
             AuraTargets.CODEC.optionalFieldOf("targets").forGetter(AuraEffect::targets),
             RegistryCodecs.holderSet(Registries.ENTITY_TYPE).optionalFieldOf("entities").forGetter(AuraEffect::entities),
             Codec.BOOL.optionalFieldOf("include_self", false).forGetter(AuraEffect::includeSelf),
+            Codec.BOOL.optionalFieldOf("line_of_sight", false).forGetter(AuraEffect::lineOfSight),
             EnchantmentEntityEffect.CODEC.fieldOf("effect").forGetter(AuraEffect::effect)).apply(instance, AuraEffect::new));
 
     @Override
@@ -50,7 +51,10 @@ public record AuraEffect(LevelBasedValue radius, Optional<AuraTargets> targets, 
         if (this.entities.isPresent() && !this.entities.get().contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.getType()))) {
             return false;
         }
-        return this.targets.orElse(this.entities.isPresent() ? AuraTargets.LIVING : AuraTargets.PLAYERS).test(target);
+        if (!this.targets.orElse(this.entities.isPresent() ? AuraTargets.LIVING : AuraTargets.PLAYERS).test(target)) {
+            return false;
+        }
+        return !this.lineOfSight || target.hasLineOfSight(center);
     }
 
     @Override
