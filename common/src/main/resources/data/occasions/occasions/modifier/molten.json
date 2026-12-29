@@ -1,0 +1,95 @@
+{
+  "entities": "#occasions:modifier/molten",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#FF9A1F",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/molten",
+  "effects": {
+    "tick": [
+      {
+        "interval": 20,
+        "effect": {
+          "type": "occasions:aura",
+          "radius": 3,
+          "line_of_sight": true,
+          "effect": {
+            "type": "minecraft:ignite",
+            "duration": {
+              "type": "minecraft:linear",
+              "base": 2,
+              "per_level_above_first": 0.5
+            }
+          }
+        }
+      }
+    ],
+    "death": [
+      {
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "min": 4
+          }
+        },
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "occasions:aura",
+              "radius": 4,
+              "effect": {
+                "type": "minecraft:ignite",
+                "duration": 5
+              }
+            },
+            {
+              "type": "minecraft:play_sound",
+              "sound": "minecraft:entity.blaze.shoot",
+              "volume": 1.0,
+              "pitch": 1.0
+            },
+            {
+              "type": "minecraft:spawn_particles",
+              "particle": {
+                "type": "minecraft:explosion"
+              },
+              "horizontal_position": {
+                "type": "entity_position"
+              },
+              "vertical_position": {
+                "type": "entity_position",
+                "offset": 0.5
+              },
+              "horizontal_velocity": {},
+              "vertical_velocity": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

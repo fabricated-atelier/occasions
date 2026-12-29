@@ -1,0 +1,50 @@
+{
+  "entities": "#occasions:modifier/warping",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 10,
+  "color": "#8B3FD9",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/warping",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:random_chance",
+          "chance": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:lookup",
+              "values": [
+                0.15,
+                0.15,
+                0.15,
+                0.3,
+                0.3
+              ],
+              "fallback": 0.3
+            }
+          }
+        },
+        "effect": {
+          "type": "occasions:swap"
+        }
+      }
+    ]
+  }
+}

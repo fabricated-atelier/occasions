@@ -1,0 +1,102 @@
+{
+  "entities": "#occasions:modifier/gilded",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#FFD23F",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/gilded",
+  "attributes": [
+    {
+      "attribute": "minecraft:armor",
+      "operation": "add_value",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 2,
+        "per_level_above_first": 1
+      }
+    }
+  ],
+  "effects": {
+    "spawn": [
+      {
+        "effect": {
+          "type": "occasions:apply_mob_effect",
+          "to_apply": "minecraft:absorption",
+          "min_duration": 1000000,
+          "max_duration": 1000000,
+          "min_amplifier": {
+            "type": "minecraft:lookup",
+            "values": [
+              0,
+              1,
+              1,
+              2,
+              2
+            ],
+            "fallback": 2
+          },
+          "max_amplifier": {
+            "type": "minecraft:lookup",
+            "values": [
+              0,
+              1,
+              1,
+              2,
+              2
+            ],
+            "fallback": 2
+          },
+          "show_particles": false
+        }
+      }
+    ],
+    "tick": [
+      {
+        "interval": 200,
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "min": 4
+          }
+        },
+        "effect": {
+          "type": "occasions:aura",
+          "radius": 8,
+          "entities": "#occasions:piglins",
+          "effect": {
+            "type": "occasions:apply_mob_effect",
+            "to_apply": "minecraft:absorption",
+            "min_duration": 10,
+            "max_duration": 10,
+            "min_amplifier": 0,
+            "max_amplifier": 0,
+            "show_particles": false
+          }
+        }
+      }
+    ]
+  }
+}
