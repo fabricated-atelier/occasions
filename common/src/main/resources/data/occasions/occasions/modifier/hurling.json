@@ -1,0 +1,42 @@
+{
+  "entities": "#occasions:modifier/hurling",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "color": "#D9E8E3",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/hurling",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:random_chance",
+          "chance": 0.25
+        },
+        "effect": {
+          "type": "occasions:push",
+          "vertical": {
+            "type": "minecraft:linear",
+            "base": 0.35,
+            "per_level_above_first": 0.07
+          }
+        }
+      }
+    ]
+  }
+}

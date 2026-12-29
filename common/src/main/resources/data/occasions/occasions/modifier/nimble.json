@@ -1,0 +1,44 @@
+{
+  "entities": "#occasions:modifier/nimble",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#F5E663",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/nimble",
+  "attributes": [
+    {
+      "attribute": "minecraft:scale",
+      "operation": "add_multiplied_base",
+      "amount": -0.3
+    },
+    {
+      "attribute": "minecraft:movement_speed",
+      "operation": "add_multiplied_base",
+      "amount": {
+        "type": "minecraft:linear",
+        "base": 0.2,
+        "per_level_above_first": 0.05
+      }
+    },
+    {
+      "attribute": "minecraft:max_health",
+      "operation": "add_multiplied_base",
+      "amount": -0.4
+    }
+  ]
+}

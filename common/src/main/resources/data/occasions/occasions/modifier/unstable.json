@@ -1,0 +1,48 @@
+{
+  "entities": "#occasions:modifier/unstable",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 10,
+  "occasions": "occasions:crimson_phase",
+  "color": "#FF3B1F",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/unstable",
+  "effects": {
+    "death": [
+      {
+        "effect": {
+          "type": "minecraft:explode",
+          "attribute_to_user": true,
+          "damage_type": "minecraft:player_explosion",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 0.15
+          },
+          "block_interaction": "none",
+          "small_particle": {
+            "type": "minecraft:explosion"
+          },
+          "large_particle": {
+            "type": "minecraft:explosion_emitter"
+          },
+          "sound": "minecraft:entity.generic.explode"
+        }
+      }
+    ]
+  }
+}

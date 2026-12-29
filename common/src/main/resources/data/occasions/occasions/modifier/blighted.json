@@ -1,0 +1,47 @@
+{
+  "entities": "#occasions:modifier/blighted",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 5,
+  "occasions": "occasions:crimson_phase",
+  "color": "#3A3A3A",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/blighted",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "to_apply": "minecraft:wither",
+          "min_duration": {
+            "type": "minecraft:linear",
+            "base": 3,
+            "per_level_above_first": 1
+          },
+          "max_duration": {
+            "type": "minecraft:linear",
+            "base": 3,
+            "per_level_above_first": 1
+          },
+          "min_amplifier": 0,
+          "max_amplifier": 0
+        }
+      }
+    ]
+  }
+}
