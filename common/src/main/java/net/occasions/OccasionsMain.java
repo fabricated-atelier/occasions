@@ -20,6 +20,7 @@ public class OccasionsMain {
         ConfigInit.init();
         SoundEventInit.init();
         EntityEffectInit.init();
+        ProviderInit.init();
         MobEffectInit.init();
         OccasionInit.init();
         CommandInit.init();

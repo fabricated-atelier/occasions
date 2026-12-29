@@ -45,6 +45,10 @@ public class OccasionsMainFabric implements ModInitializer {
                 Registry.register(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, holder.id(), holder.entry())
         );
 
+        ProviderInit.ALL.forEach(holder ->
+                Registry.register(BuiltInRegistries.CONTEXT_FLOAT_PROVIDER_TYPE, holder.id(), holder.entry())
+        );
+
         MobEffectInit.ALL.forEach(holder ->
                 Registry.register(BuiltInRegistries.MOB_EFFECT, holder.id(), holder.entry())
         );

@@ -52,6 +52,14 @@ public class OccasionsMainNeoForge {
         );
 
         modBus.addListener(RegisterEvent.class, event ->
+                event.register(Registries.CONTEXT_FLOAT_PROVIDER_TYPE, helper ->
+                        ProviderInit.ALL.forEach(holder ->
+                                helper.register(holder.id(), holder.entry())
+                        )
+                )
+        );
+
+        modBus.addListener(RegisterEvent.class, event ->
                 event.register(Registries.MOB_EFFECT, helper ->
                         MobEffectInit.ALL.forEach(holder ->
                                 helper.register(holder.id(), holder.entry())
