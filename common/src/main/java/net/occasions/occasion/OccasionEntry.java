@@ -8,6 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
+import net.occasions.occasion.data.CloudSettings;
 import net.occasions.occasion.data.FogSettings;
 import net.occasions.occasion.data.SkySettings;
 import org.jetbrains.annotations.Nullable;
@@ -85,5 +86,10 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
     @Nullable
     public SkySettings adjustSkySettings(Level level, SkySettings original, float partialTicks) {
         return this.getType().adjustSkySettings(level, this, original, partialTicks);
+    }
+
+    @Nullable
+    public CloudSettings adjustCloudSettings(Level level, CloudSettings original, float partialTicks) {
+        return this.getType().adjustCloudSettings(level, this, original, partialTicks);
     }
 }

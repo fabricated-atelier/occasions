@@ -11,6 +11,7 @@
   ],
   "client": [
     "client.FogRendererMixin",
+    "client.LevelExtractorMixin",
     "client.LivingEntityRendererMixin",
     "client.LivingEntityRenderStateMixin",
     "client.MobRendererMixin",

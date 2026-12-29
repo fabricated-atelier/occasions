@@ -1,11 +1,15 @@
 package net.occasions.occasion.types;
 
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
+import net.occasions.occasion.data.CloudSettings;
 import net.occasions.occasion.data.FogSettings;
 import net.occasions.occasion.data.SkySettings;
+import net.occasions.util.OccasionsMath;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
@@ -40,32 +44,46 @@ public class CrimsonPhase extends OccasionType {
 
     @Override
     public @Nullable FogSettings adjustFogSettings(Level level, OccasionEntry entry, FogSettings original, float partialTicks) {
-        double progress = entry.getNormalizedProgress(level.getGameTime() + partialTicks);
-        float rampUpDuration = 0.25f;   //FIXME: dont let interpolation scale as well, it takes too long for long occasion durations
-        float rampDownDuration = 0.1f;
-        float intensity;
-        if (progress <= rampUpDuration) {
-            intensity = (float) (progress / rampUpDuration);
-        } else if (progress >= 1f - rampDownDuration) {
-            intensity = (float) ((1f - progress) / rampDownDuration);
-        } else {
-            intensity = 1f;
-        }
+        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
         Vector4f color = new Vector4f(original.color());
-        color.set(color.smoothStep(new Vector4f(0.05f, 0.0f, 0.0f, 1.0f), intensity, new Vector4f()));
-        //TODO: interpolate distances as well
-        return FogSettings.environmental(-15, 20, color, original);
+        color.set(color.smoothStep(new Vector4f(0.05f, 0.0f, 0.0f, 1.0f), eased, new Vector4f()));
+        float fogStart = Mth.lerp(OccasionsMath.cubicSmoothstep(eased), original.environmentalStart(), -15);
+        float fogEnd = Mth.lerp(OccasionsMath.cubicSmoothstep(eased), original.environmentalEnd(), 20);
+        return FogSettings.environmental(fogStart, fogEnd, color, original);
     }
 
     @Override
     public @Nullable SkySettings adjustSkySettings(Level level, OccasionEntry entry, SkySettings original, float partialTicks) {
-        Vector3f newSkyColor = new Vector3f(0.9f, 0.1f, 0.3f);
+        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
 
-        SkySettings newSettings = new SkySettings(
+        Vector3f newSkyColor = new Vector3f(0.9f, 0.1f, 0.3f);
+        Vector3f skyColor = new Vector3f(original.skyColor()).smoothStep(newSkyColor, eased, new Vector3f());
+
+        return new SkySettings(
                 original.skybox(), original.sunAngle(), original.moonAngle(), original.starAngle(),
-                original.rainBrightness(), 0.1f, original.sunriseAndSunsetColor(),
-                newSkyColor, original.renderDarkDisc()
+                original.rainBrightness(), Mth.lerp(eased, original.starBrightness(), 0.1f),
+                new Vector4f(skyColor, Mth.lerp(eased, 0.8f, 0.5f)),
+                skyColor, original.renderDarkDisc()
         );
-        return newSettings;
+    }
+
+    @Override
+    public @Nullable CloudSettings adjustCloudSettings(Level level, OccasionEntry entry, CloudSettings original, float partialTicks) {
+        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
+
+        float heightDifference = 5f;
+        float speedMultiplier = 0.01125f;
+        float newHeight = (Mth.sin((level.getGameTime() + partialTicks) * speedMultiplier) * heightDifference) + 100;
+        float height = Mth.lerp(eased, original.cloudHeight(), newHeight);
+        Vector4f originalColor = ARGB.vector4fFromARGB32(original.cloudColor());
+        // Vector4f newColorVec = originalColor.smoothStep(new Vector4f(0f, 0f, 0f, 0.4f), eased, new Vector4f());
+        Vector4f newColorVec = originalColor.lerp(new Vector4f(0f, 0f, 0f, 0.4f), eased);
+        int newColor = ARGB.colorFromVector4f(newColorVec);
+        if (eased != 0 && eased != 1) {
+            System.out.printf("t=%.2f eased=%.3f in=%08X out=%08X height=%.2f%n",
+                    level.getGameTime() + partialTicks, eased,
+                    original.cloudColor(), newColor, height);
+        }
+        return new CloudSettings(newColor, height);
     }
 }
