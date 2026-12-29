@@ -28,7 +28,9 @@ To disable an existing modifier, overwrite it and set its `weight` to `0`.
 #### Modifier
 A mob can only get one modifier. When a mob spawns, there is a configurable chance that it gets one; the modifier gets
 picked randomly among all modifiers which fit the mob, weighted by their `weight`. The level gets picked randomly
-between 1 and `max_level`.
+between 1 and `max_level`, weighted by `level_weight`.
+
+While an occasion is active, it can replace this chance (see [Occasion](#occasion)).
 
 A modifier requires:
 - entities: one entity type, a list of entity types or an entity type tag starting with `#`, like `#minecraft:zombies`
@@ -36,20 +38,34 @@ A modifier requires:
 
 A modifier can include:
 - max_level (integer): determines the max level of the modifier, default `1`
+- level_weight (level based value): determines the chance of each level compared to the other levels, every level has the same chance by default
+- occasions: one occasion, a list of occasions or an occasion tag starting with `#`, like `occasions:crimson_phase`. The modifier only appears while one of them is active, by default it always can appear
 - color (string): hex color like `#C0302A`, used to tint the mob and the screen border, default `#FFFFFF`
 - attributes: attribute modifiers which get added to the mob on spawn
   - attribute (string): attribute id (vanilla existing ones can be found below)
   - operation (string): determines the mathematical operation how to add "amount" (`add_value`, `add_multiplied_base`, `add_multiplied_total`)
   - amount (level based value): value which gets added, can scale with the level (see below)
 - effects: effects which get triggered on specific occasions (see below)
-- loot_table (string): additional loot table which gets dropped on death, like `mypack:entities/frost_loot`
+- experience (level based value): extra experience which gets dropped when a player kills the mob, default `0`
+- loot_table (string): additional loot table which gets dropped on death, like `mypack:entities/frost_loot` (see below)
 
 ```json
 {
   "entities": "#minecraft:zombies",
   "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [16, 8, 4, 2, 1],
+    "fallback": 1
+  },
   "weight": 20,
   "color": "#C0302A",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/berserk",
   "attributes": [
     {
       "attribute": "minecraft:armor",
@@ -96,12 +112,18 @@ A modifier can include:
       {
         "interval": 40,
         "effect": {
-          "type": "minecraft:apply_mob_effect",
-          "to_apply": "minecraft:speed",
-          "min_duration": 3,
-          "max_duration": 3,
-          "min_amplifier": 0,
-          "max_amplifier": 0
+          "type": "occasions:aura",
+          "radius": 8,
+          "entities": "#minecraft:zombies",
+          "effect": {
+            "type": "occasions:apply_mob_effect",
+            "to_apply": "minecraft:speed",
+            "min_duration": 3,
+            "max_duration": 3,
+            "min_amplifier": 0,
+            "max_amplifier": 0,
+            "show_particles": false
+          }
         }
       }
     ]
@@ -110,7 +132,7 @@ A modifier can include:
 ```
 
 ##### Level Based Values
-Every attribute `amount`, the aura `radius` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
+Every attribute `amount`, `level_weight`, `experience`, the aura `radius` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
 enchantments. Level 1 always uses the `base` value.
 - plain number like `2.5`: same value on every level
 - `minecraft:linear`: `base` + `per_level_above_first` for each level above 1
@@ -125,6 +147,65 @@ enchantments. Level 1 always uses the `base` value.
   "type": "minecraft:lookup",
   "values": [2, 4, 7],
   "fallback": 10
+}
+```
+
+##### Level Chance
+`level_weight` makes higher levels rarer. With the following values, level 1 has a chance of about 52%, level 2 26%, level 3 13%,
+level 4 6% and level 5 3%:
+
+```json
+"level_weight": {
+  "type": "minecraft:lookup",
+  "values": [16, 8, 4, 2, 1],
+  "fallback": 1
+}
+```
+
+A level with a weight of `0` or below never gets picked.
+
+##### Loot
+The `loot_table` is a normal entity loot table, which gets dropped in addition to the usual loot of the mob. Inside of loot
+tables, `occasions:modifier_level` returns the modifier level of the killed mob, or `0` if it has no modifier. It can include a
+level based value as `amount`, by default it returns the level itself.
+
+It can be used directly for decimal values, like the `chance` of `minecraft:random_chance`. For whole numbers, like the `count`
+of `minecraft:set_count`, it has to be wrapped in `minecraft:from_float`:
+
+```json
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": {
+          "type": "occasions:modifier_level",
+          "amount": {
+            "type": "minecraft:linear",
+            "base": 0.5,
+            "per_level_above_first": 0.1
+          }
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:from_float",
+              "input": {
+                "type": "occasions:modifier_level"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -269,10 +350,26 @@ If both `targets` and `entities` are set, an entity has to fit both.
 
 The mob gets healed to its new max health after the attributes got added.
 
+#### Occasion
+An occasion can change how many mobs spawn with a modifier while it is active. The path to those files is
+`data/<namespace>/occasions/occasion/<name>.json`, where the namespace and name are the ones of the occasion, like
+`data/occasions/occasions/occasion/crimson_phase.json` for `occasions:crimson_phase`.
+
+An occasion can include:
+- modifier_chance (decimal): chance from `0` to `1` that a mob spawns with a modifier, replaces the chance of the config. Without it, the chance of the config gets used
+
+```json
+{
+  "modifier_chance": 0.4
+}
+```
+
+To only let a modifier appear during an occasion, use the `occasions` field of the modifier.
+
 ### Commands
 
 `/occasions modifier summon entity [modifier] [level] [pos]`
-- Summon a mob with a modifier. Without a modifier, a random one which fits the mob gets picked by weight, without a level, a random level gets picked. The spawn settings of the config get ignored
+- Summon a mob with a modifier. Without a modifier, a random one which fits the mob and the active occasion gets picked by weight, without a level, a random level gets picked. The spawn settings of the config get ignored
 
 `/occasions modifier apply targets modifier [level]`
 - Give existing mobs a modifier and heal them to their max health. An existing modifier gets replaced, targets which do not fit the modifier get skipped
@@ -284,7 +381,7 @@ The mob gets healed to its new max health after the attributes got added.
 - Print the modifier, level and attributes of a mob and whether it can not despawn
 
 `/occasions modifier list [entity]`
-- Print all loaded modifiers with their weight and max level. With an entity, only the fitting modifiers and their chance to get picked get printed
+- Print all loaded modifiers with their weight and max level. With an entity, only the fitting modifiers and their current chance to get picked get printed, modifiers which need another occasion have a chance of 0%
 
 Modifiers with a `weight` of `0` never spawn naturally, but can still be used with `summon` and `apply`.  
 Modified mobs can also get selected in vanilla commands, for example to remove all berserk mobs:  
