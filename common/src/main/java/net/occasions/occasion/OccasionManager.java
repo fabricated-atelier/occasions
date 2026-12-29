@@ -1,6 +1,5 @@
 package net.occasions.occasion;
 
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.platform.Services;
@@ -53,8 +52,8 @@ public class OccasionManager {
         return getActiveEntry(data, level.getGameTime());
     }
 
-    public static Optional<Holder<OccasionType>> getActiveType(Level level) {
-        return getActiveEntry(level, getData(level)).map(OccasionEntry::type);
+    public static Optional<OccasionType> getActiveType(Level level) {
+        return getActiveEntry(level, getData(level)).map(OccasionEntry::getType);
     }
 
     public static boolean add(ServerLevel level, OccasionEntry entry) {
