@@ -76,14 +76,8 @@ public class CrimsonPhase extends OccasionType {
         float newHeight = (Mth.sin((level.getGameTime() + partialTicks) * speedMultiplier) * heightDifference) + 100;
         float height = Mth.lerp(eased, original.cloudHeight(), newHeight);
         Vector4f originalColor = ARGB.vector4fFromARGB32(original.cloudColor());
-        // Vector4f newColorVec = originalColor.smoothStep(new Vector4f(0f, 0f, 0f, 0.4f), eased, new Vector4f());
         Vector4f newColorVec = originalColor.lerp(new Vector4f(0f, 0f, 0f, 0.4f), eased);
         int newColor = ARGB.colorFromVector4f(newColorVec);
-        if (eased != 0 && eased != 1) {
-            System.out.printf("t=%.2f eased=%.3f in=%08X out=%08X height=%.2f%n",
-                    level.getGameTime() + partialTicks, eased,
-                    original.cloudColor(), newColor, height);
-        }
         return new CloudSettings(newColor, height);
     }
 }
