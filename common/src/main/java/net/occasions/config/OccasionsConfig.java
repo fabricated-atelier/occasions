@@ -24,7 +24,7 @@ public class OccasionsConfig implements ConfigData {
     public List<String> spawnReasons = new ArrayList<>(List.of("natural", "chunk_generation", "structure", "jockey", "patrol"));
 
     @ConfigEntry.Gui.Tooltip
-    public List<String> dimensions = new ArrayList<>(List.of("minecraft:overworld"));
+    public List<String> dimensions = new ArrayList<>(List.of("minecraft:overworld", "minecraft:the_nether"));
 
     @ConfigEntry.Gui.Tooltip
     public boolean nametag = false;

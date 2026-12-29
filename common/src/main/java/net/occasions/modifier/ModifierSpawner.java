@@ -49,7 +49,7 @@ public class ModifierSpawner {
         if (!config.dimensions.contains(level.dimension().identifier().toString())) {
             return false;
         }
-        if (config.nightOnly && !level.isDarkOutside()) {
+        if (config.nightOnly && !level.dimensionType().hasFixedTime() && !level.isDarkOutside()) {
             return false;
         }
         return level.getOverworldClockTime() / 24000L >= config.minimumDay;

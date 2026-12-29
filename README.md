@@ -120,7 +120,7 @@ A modifier can include:
 ```
 
 ##### Level Based Values
-Every attribute `amount`, `level_weight`, `experience`, the aura `radius`, the values of `occasions:heal` and `occasions:push` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
+Every attribute `amount`, `level_weight`, `experience`, the aura `radius`, the values of `occasions:heal`, `occasions:push` and `occasions:drain_experience` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
 enchantments. Level 1 always uses the `base` value.
 - plain number like `2.5`: same value on every level
 - `minecraft:linear`: `base` + `per_level_above_first` for each level above 1
@@ -266,11 +266,16 @@ All vanilla enchantment entity effects can be used, they work the same way as in
 - `minecraft:summon_entity`
 - `occasions:apply_mob_effect`: same as `minecraft:apply_mob_effect` with an additional `show_particles`
 - `occasions:aura`: applies a nested effect to all fitting entities around the affected entity
+- `occasions:drain_experience`: removes experience from the affected player
 - `occasions:heal`: heals the affected entity, also works on undead mobs
 - `occasions:push`: pushes the affected entity away from the modified mob, pulls it closer or tosses it up
+- `occasions:swap`: swaps the places of the affected entity and the modified mob, only if there is safe ground below the mob
 
 `occasions:apply_mob_effect` has the same fields as the vanilla one and can include:
 - show_particles (boolean): `false` hides the particles of the status effect, default `true`
+
+`occasions:drain_experience` requires:
+- amount (level based value): experience points to remove
 
 `occasions:heal` requires:
 - amount (level based value): health to heal, `2` is one heart
