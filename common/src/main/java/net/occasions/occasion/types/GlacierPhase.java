@@ -11,7 +11,7 @@ public class GlacierPhase extends OccasionType {
 
     @Override
     public OccasionGrade getGrade() {
-        return OccasionGrade.BENEFICIAL;
+        return OccasionGrade.NEUTRAL;
     }
 
     @Override
@@ -26,12 +26,7 @@ public class GlacierPhase extends OccasionType {
 
     @Override
     public void onStart(Level level, OccasionEntry entry) {
-        if (level instanceof ServerLevel serverLevel) {
-            for (ServerPlayer serverPlayer : serverLevel.getPlayers(player -> true)) {
-//                serverPlayer.getAttributes().addTransientAttributeModifiers();
-            }
-        }
-        // TODO: give absorption on start
+
     }
 
     @Override

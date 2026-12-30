@@ -24,6 +24,9 @@ public class OccasionsMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".FarmZCropGrowthMixin")) {
             return Services.PLATFORM.isModLoaded("farmz");
         }
+        if (mixinClassName.endsWith(".EnvironmentZTemperatureMixin")) {
+            return Services.PLATFORM.isModLoaded("environmentz");
+        }
         return true;
     }
 

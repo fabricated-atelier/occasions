@@ -13,6 +13,7 @@
     "MobMixin",
     "PlayerMixin",
     "ServerLevelMixin",
+    "compat.EnvironmentZTemperatureMixin",
     "compat.FarmZCropGrowthMixin"
   ],
   "client": [
