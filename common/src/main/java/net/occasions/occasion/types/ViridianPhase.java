@@ -1,18 +1,9 @@
 package net.occasions.occasion.types;
 
-import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
-import net.occasions.occasion.data.CloudSettings;
-import net.occasions.occasion.data.FogSettings;
-import net.occasions.occasion.data.SkySettings;
-import net.occasions.util.OccasionsMath;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 public class ViridianPhase extends OccasionType {
 
@@ -24,6 +15,11 @@ public class ViridianPhase extends OccasionType {
     @Override
     public int getDefaultDuration() {
         return 36000;
+    }
+
+    @Override
+    public int getArgbColor() {
+        return 9240469;
     }
 
     @Override
@@ -41,48 +37,4 @@ public class ViridianPhase extends OccasionType {
 
     }
 
-    @Override
-    public @Nullable FogSettings adjustFogSettings(Level level, OccasionEntry entry, FogSettings original, float partialTicks) {
-//        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
-//        Vector4f color = new Vector4f(original.color());
-//        color.set(color.smoothStep(new Vector4f(0.05f, 0.0f, 0.0f, 1.0f), eased, new Vector4f()));
-//        float fogStart = Mth.lerp(OccasionsMath.cubicSmoothstep(eased), original.environmentalStart(), -15);
-//        float fogEnd = Mth.lerp(OccasionsMath.cubicSmoothstep(eased), original.environmentalEnd(), 20);
-//        return FogSettings.environmental(fogStart, fogEnd, color, original);
-
-        return null;
-    }
-
-    @Override
-    public @Nullable SkySettings adjustSkySettings(Level level, OccasionEntry entry, SkySettings original, float partialTicks) {
-//        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
-//
-//        Vector3f newSkyColor = new Vector3f(0.9f, 0.1f, 0.3f);
-//        Vector3f skyColor = new Vector3f(original.skyColor()).smoothStep(newSkyColor, eased, new Vector3f());
-//
-//        return new SkySettings(
-//                original.skybox(), original.sunAngle(), original.moonAngle(), original.starAngle(),
-//                original.rainBrightness(), Mth.lerp(eased, original.starBrightness(), 0.1f),
-//                new Vector4f(skyColor, Mth.lerp(eased, 0.8f, 0.5f)),
-//                skyColor, original.renderDarkDisc()
-//        );
-
-        return null;
-    }
-
-    @Override
-    public @Nullable CloudSettings adjustCloudSettings(Level level, OccasionEntry entry, CloudSettings original, float partialTicks) {
-//        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
-//
-//        float heightDifference = 5f;
-//        float speedMultiplier = 0.01125f;
-//        float newHeight = (Mth.sin((level.getGameTime() + partialTicks) * speedMultiplier) * heightDifference) + 100;
-//        float height = Mth.lerp(eased, original.cloudHeight(), newHeight);
-//        Vector4f originalColor = ARGB.vector4fFromARGB32(original.cloudColor());
-//        Vector4f newColorVec = originalColor.lerp(new Vector4f(0f, 0f, 0f, 0.4f), eased);
-//        int newColor = ARGB.colorFromVector4f(newColorVec);
-//        return new CloudSettings(newColor, height);
-
-        return null;
-    }
 }
