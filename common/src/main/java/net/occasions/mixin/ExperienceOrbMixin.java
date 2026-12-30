@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.level.Level;
-import net.occasions.occasion.ExperienceGain;
+import net.occasions.occasion.data.ExperienceSettings;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,6 +19,6 @@ public abstract class ExperienceOrbMixin extends Entity {
 
     @ModifyExpressionValue(method = "playerTouch", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ExperienceOrb;getValue()I"))
     private int occasions$playerTouch(int value) {
-        return this.level() instanceof ServerLevel level ? ExperienceGain.modifyExperience(level, value, this.getRandom()) : value;
+        return this.level() instanceof ServerLevel level ? ExperienceSettings.modifyExperience(level, value, this.getRandom()) : value;
     }
 }

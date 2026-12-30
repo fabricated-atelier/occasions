@@ -14,8 +14,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
-import net.occasions.occasion.CropGrowth;
-import net.occasions.occasion.LightningFrequency;
+import net.occasions.occasion.data.CropGrowthSettings;
+import net.occasions.occasion.data.LightningFrequencySettings;
 import net.occasions.occasion.OccasionManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,7 +38,7 @@ public abstract class ServerLevelMixin extends Level implements WorldGenLevel, S
 
     @WrapOperation(method = "tickChunk", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;randomTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
     private void occasions$randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, Operation<Void> original) {
-        int ticks = CropGrowth.getRandomTicks(level, state, random);
+        int ticks = CropGrowthSettings.getRandomTicks(level, state, random);
         BlockState currentState = state;
         for (int i = 0; i < ticks; i++) {
             original.call(currentState, level, pos, random);
@@ -51,6 +51,6 @@ public abstract class ServerLevelMixin extends Level implements WorldGenLevel, S
 
     @ModifyArg(method = "tickThunder", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
     private int occasions$tickThunder(int bound) {
-        return LightningFrequency.modifyBound((ServerLevel) (Object) this, bound);
+        return LightningFrequencySettings.modifyBound((ServerLevel) (Object) this, bound);
     }
 }

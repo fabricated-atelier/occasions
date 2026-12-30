@@ -1,12 +1,14 @@
-package net.occasions.occasion;
+package net.occasions.occasion.data;
 
 import net.minecraft.server.level.ServerLevel;
 import net.occasions.data.OccasionSettings;
 import net.occasions.data.OccasionSettingsLoader;
+import net.occasions.occasion.OccasionEntry;
+import net.occasions.occasion.OccasionManager;
 
-public class BiomeClimate {
+public class BiomeClimateSettings {
 
-    private BiomeClimate() {
+    private BiomeClimateSettings() {
     }
 
     public static float modifyTemperature(ServerLevel level, float temperature) {

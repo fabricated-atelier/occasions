@@ -1,4 +1,4 @@
-package net.occasions.occasion;
+package net.occasions.occasion.data;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -9,12 +9,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.occasions.OccasionsMain;
 import net.occasions.data.OccasionSettings;
 import net.occasions.data.OccasionSettingsLoader;
+import net.occasions.occasion.OccasionEntry;
+import net.occasions.occasion.OccasionManager;
 
-public class CropGrowth {
+public class CropGrowthSettings {
 
     public static final TagKey<Block> BOOSTED_CROPS = TagKey.create(Registries.BLOCK, OccasionsMain.identifierOf("boosted_crops"));
 
-    private CropGrowth() {
+    private CropGrowthSettings() {
     }
 
     public static float getMultiplier(ServerLevel level, BlockState state) {

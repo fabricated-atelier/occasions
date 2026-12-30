@@ -1,13 +1,15 @@
-package net.occasions.occasion;
+package net.occasions.occasion.data;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.occasions.data.OccasionSettings;
 import net.occasions.data.OccasionSettingsLoader;
+import net.occasions.occasion.OccasionEntry;
+import net.occasions.occasion.OccasionManager;
 
-public class ExperienceGain {
+public class ExperienceSettings {
 
-    private ExperienceGain() {
+    private ExperienceSettings() {
     }
 
     public static float getMultiplier(ServerLevel level) {
