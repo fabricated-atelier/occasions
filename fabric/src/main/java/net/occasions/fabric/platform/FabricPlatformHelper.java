@@ -24,7 +24,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public CreativeModeTab createCreativeModeTab(Component title, Supplier<ItemStack> icon, Supplier<List<Item>> items) {
-        return FabricCreativeModeTab.builder().title(title).icon(icon).displayItems((parameters, output) -> items.get().forEach(item -> output.accept(item))).build();
+        return FabricCreativeModeTab.builder().title(title).icon(icon).displayItems((parameters, output) -> items.get().forEach(output::accept)).build();
     }
 
     @Override
