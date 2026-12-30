@@ -1,0 +1,68 @@
+{
+  "entities": "#occasions:modifier/dragonsworn",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 5,
+  "dimensions": "minecraft:the_end",
+  "color": "#D6249F",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/dragonsworn",
+  "effects": {
+    "death": [
+      {
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "max": 3
+          }
+        },
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "occasions:dragonsworn_cloud"
+        }
+      },
+      {
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "min": 4
+          }
+        },
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "occasions:dragonsworn_large_cloud"
+        }
+      }
+    ]
+  }
+}

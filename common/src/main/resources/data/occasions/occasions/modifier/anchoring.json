@@ -1,0 +1,63 @@
+{
+  "entities": "#occasions:modifier/anchoring",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 20,
+  "color": "#3E5C9A",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/anchoring",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "effect": {
+          "type": "occasions:push",
+          "horizontal": {
+            "type": "minecraft:linear",
+            "base": -0.8,
+            "per_level_above_first": -0.15
+          }
+        }
+      },
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:float_value_check",
+          "value": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            }
+          },
+          "test": {
+            "min": 4
+          }
+        },
+        "effect": {
+          "type": "occasions:item_cooldown",
+          "items": [
+            "minecraft:ender_pearl",
+            "minecraft:chorus_fruit"
+          ],
+          "duration": 5
+        }
+      }
+    ]
+  }
+}

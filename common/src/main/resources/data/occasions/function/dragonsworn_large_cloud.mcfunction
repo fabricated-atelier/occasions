@@ -1,0 +1,1 @@
+summon minecraft:area_effect_cloud ~ ~ ~ {custom_particle:{type:"minecraft:dragon_breath"},Radius:4.0f,Duration:160,WaitTime:20,potion_contents:{custom_effects:[{id:"minecraft:instant_damage",amplifier:0b,duration:1}]}}

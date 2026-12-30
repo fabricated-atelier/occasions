@@ -1,0 +1,89 @@
+{
+  "entities": "#occasions:modifier/rifting",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "dimensions": "minecraft:the_end",
+  "color": "#1FAF7F",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/rifting",
+  "effects": {
+    "post_attack": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:random_chance",
+          "chance": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 0.2,
+              "per_level_above_first": 0.05
+            }
+          }
+        },
+        "effect": {
+          "type": "occasions:random_teleport",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 4,
+            "per_level_above_first": 1
+          }
+        }
+      }
+    ],
+    "post_hurt": [
+      {
+        "affected": "other",
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:float_value_check",
+              "value": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:linear",
+                  "base": 1,
+                  "per_level_above_first": 1
+                }
+              },
+              "test": {
+                "min": 4
+              }
+            },
+            {
+              "type": "minecraft:random_chance",
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": 0.3
+              }
+            }
+          ]
+        },
+        "effect": {
+          "type": "occasions:random_teleport",
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 4,
+            "per_level_above_first": 1
+          }
+        }
+      }
+    ]
+  }
+}

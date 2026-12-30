@@ -1,0 +1,99 @@
+{
+  "entities": "#occasions:modifier/infesting",
+  "max_level": 5,
+  "level_weight": {
+    "type": "minecraft:lookup",
+    "values": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "fallback": 1
+  },
+  "weight": 15,
+  "color": "#9C4F7C",
+  "experience": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 5
+  },
+  "loot_table": "occasions:modifier/infesting",
+  "effects": {
+    "post_hurt": [
+      {
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "attacker",
+              "predicate": {
+                "minecraft:entity_type": "minecraft:player"
+              }
+            },
+            {
+              "type": "minecraft:random_chance",
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:linear",
+                  "base": 0.15,
+                  "per_level_above_first": 0.05
+                }
+              }
+            }
+          ]
+        },
+        "effect": {
+          "type": "minecraft:summon_entity",
+          "entity": "minecraft:endermite"
+        }
+      }
+    ],
+    "death": [
+      {
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "attacker",
+              "predicate": {
+                "minecraft:entity_type": "minecraft:player"
+              }
+            },
+            {
+              "type": "minecraft:float_value_check",
+              "value": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:linear",
+                  "base": 1,
+                  "per_level_above_first": 1
+                }
+              },
+              "test": {
+                "min": 4
+              }
+            }
+          ]
+        },
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "minecraft:summon_entity",
+              "entity": "minecraft:endermite"
+            },
+            {
+              "type": "minecraft:summon_entity",
+              "entity": "minecraft:endermite"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

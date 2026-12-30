@@ -3,7 +3,7 @@
   "text.autoconfig.occasions.option.modifierChance": "Modifier Chance",
   "text.autoconfig.occasions.option.modifierChance.@Tooltip": "Chance from 0 to 1 that an eligible mob spawns with a modifier",
   "text.autoconfig.occasions.option.nightOnly": "Night Only",
-  "text.autoconfig.occasions.option.nightOnly.@Tooltip": "Only give modifiers to mobs that spawn while it is dark outside, ignored in dimensions without day and night like the Nether",
+  "text.autoconfig.occasions.option.nightOnly.@Tooltip": "Only give modifiers to mobs that spawn while it is dark outside, ignored in dimensions without day and night like the Nether and the End",
   "text.autoconfig.occasions.option.minimumDay": "Minimum Day",
   "text.autoconfig.occasions.option.minimumDay.@Tooltip": "First in-game day on which modifiers can appear",
   "text.autoconfig.occasions.option.spawnReasons": "Spawn Reasons",
@@ -47,6 +47,12 @@
   "modifier.occasions.goring": "Goring %s",
   "modifier.occasions.soulreaping": "Soulreaping %s",
   "modifier.occasions.warping": "Warping %s",
+  "modifier.occasions.unmoored": "Unmoored %s",
+  "modifier.occasions.infesting": "Infesting %s",
+  "modifier.occasions.bastioned": "Bastioned %s",
+  "modifier.occasions.dragonsworn": "Dragonsworn %s",
+  "modifier.occasions.anchoring": "Anchoring %s",
+  "modifier.occasions.rifting": "Rifting %s",
   "commands.occasions.error.time_intersects": "Given Start Time and Duration intersect with already scheduled entries",
   "commands.occasions.error.time_past": "No entries allowed, which are completely in the past",
   "commands.occasions.error.no_entry": "No entry found",
@@ -71,5 +77,6 @@
   "commands.occasions.modifier.list.header": "Modifiers found: %s",
   "commands.occasions.modifier.list.entry": "%s | Weight: %s | Max Level: %s",
   "commands.occasions.modifier.list.entry_chance": "%s | Weight: %s | Max Level: %s | Chance: %s%%",
-  "commands.occasions.modifier.list.occasions": " | Only during: %s"
+  "commands.occasions.modifier.list.occasions": " | Only during: %s",
+  "commands.occasions.modifier.list.dimensions": " | Only in: %s"
 }
