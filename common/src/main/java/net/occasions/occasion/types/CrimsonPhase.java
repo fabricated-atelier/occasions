@@ -6,6 +6,7 @@ import net.minecraft.world.level.Level;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
+import net.occasions.occasion.data.CloudHorizontalMovementSettings;
 import net.occasions.occasion.data.CloudSettings;
 import net.occasions.occasion.data.FogSettings;
 import net.occasions.occasion.data.SkySettings;
@@ -15,8 +16,6 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 public class CrimsonPhase extends OccasionType {
-    // work in progress
-
     @Override
     public OccasionGrade getGrade() {
         return OccasionGrade.DANGEROUS;
@@ -25,6 +24,11 @@ public class CrimsonPhase extends OccasionType {
     @Override
     public int getDefaultDuration() {
         return 36000;
+    }
+
+    @Override
+    public int getArgbColor() {
+        return 0xFF800000;
     }
 
     @Override
@@ -79,5 +83,14 @@ public class CrimsonPhase extends OccasionType {
         Vector4f newColorVec = originalColor.lerp(new Vector4f(0f, 0f, 0f, 0.4f), eased);
         int newColor = ARGB.colorFromVector4f(newColorVec);
         return new CloudSettings(newColor, height);
+    }
+
+    @Override
+    public @Nullable CloudHorizontalMovementSettings adjustCloudHorizontalMovementSettings(Level level, OccasionEntry entry, CloudHorizontalMovementSettings original, float partialTicks) {
+        float eased = OccasionsMath.cubicSmoothstep((float) getNormalizedIntensity(level, entry, partialTicks));
+        return new CloudHorizontalMovementSettings(
+                Mth.lerp(eased, original.x(), original.x() * 20.05),
+                Mth.lerp(eased, original.z(), original.z() * 20.05)
+        );
     }
 }

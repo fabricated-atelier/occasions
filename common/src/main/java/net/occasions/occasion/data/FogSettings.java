@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.occasions.util.OccasionsColorUtil;
+import net.occasions.util.OccasionsCodecUtil;
 import org.joml.Vector4f;
 import org.joml.Vector4fc;
 
@@ -16,7 +16,7 @@ public record FogSettings(float environmentalStart, float renderDistanceStart, f
             Codec.FLOAT.fieldOf("renderDistanceStart").forGetter(FogSettings::renderDistanceStart),
             Codec.FLOAT.fieldOf("environmentalEnd").forGetter(FogSettings::environmentalEnd),
             Codec.FLOAT.fieldOf("renderDistanceEnd").forGetter(FogSettings::renderDistanceEnd),
-            OccasionsColorUtil.CODEC_VECTOR4FC.fieldOf("color").forGetter(FogSettings::color)
+            OccasionsCodecUtil.CODEC_VECTOR4FC.fieldOf("color").forGetter(FogSettings::color)
     ).apply(instance, FogSettings::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, FogSettings> STREAM_CODEC = StreamCodec.composite(
@@ -24,7 +24,7 @@ public record FogSettings(float environmentalStart, float renderDistanceStart, f
             ByteBufCodecs.FLOAT, FogSettings::renderDistanceStart,
             ByteBufCodecs.FLOAT, FogSettings::environmentalEnd,
             ByteBufCodecs.FLOAT, FogSettings::renderDistanceEnd,
-            OccasionsColorUtil.STREAM_CODEC_VECTOR4F, FogSettings::color,
+            OccasionsCodecUtil.STREAM_CODEC_VECTOR4FC, FogSettings::color,
             FogSettings::new
     );
 

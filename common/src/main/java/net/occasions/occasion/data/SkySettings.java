@@ -6,7 +6,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.occasions.util.OccasionsColorUtil;
+import net.occasions.util.OccasionsCodecUtil;
 import org.joml.Vector3fc;
 import org.joml.Vector4fc;
 
@@ -20,8 +20,8 @@ public record SkySettings(DimensionType.Skybox skybox, float sunAngle, float moo
                     Codec.FLOAT.fieldOf("starAngle").forGetter(SkySettings::starAngle),
                     Codec.FLOAT.fieldOf("rainBrightness").forGetter(SkySettings::rainBrightness),
                     Codec.FLOAT.fieldOf("starBrightness").forGetter(SkySettings::starBrightness),
-                    OccasionsColorUtil.CODEC_VECTOR4FC.fieldOf("sunriseAndSunsetColor").forGetter(SkySettings::sunriseAndSunsetColor),
-                    OccasionsColorUtil.CODEC_VECTOR3FC.fieldOf("skyColor").forGetter(SkySettings::skyColor),
+                    OccasionsCodecUtil.CODEC_VECTOR4FC.fieldOf("sunriseAndSunsetColor").forGetter(SkySettings::sunriseAndSunsetColor),
+                    OccasionsCodecUtil.CODEC_VECTOR3FC.fieldOf("skyColor").forGetter(SkySettings::skyColor),
                     Codec.BOOL.fieldOf("renderDarkDisk").forGetter(SkySettings::renderDarkDisc)
             ).apply(instance, SkySettings::new)
     );
@@ -33,8 +33,8 @@ public record SkySettings(DimensionType.Skybox skybox, float sunAngle, float moo
             ByteBufCodecs.FLOAT, SkySettings::starAngle,
             ByteBufCodecs.FLOAT, SkySettings::rainBrightness,
             ByteBufCodecs.FLOAT, SkySettings::starBrightness,
-            OccasionsColorUtil.STREAM_CODEC_VECTOR4F, SkySettings::sunriseAndSunsetColor,
-            OccasionsColorUtil.STREAM_CODEC_VECTOR3F, SkySettings::skyColor,
+            OccasionsCodecUtil.STREAM_CODEC_VECTOR4FC, SkySettings::sunriseAndSunsetColor,
+            OccasionsCodecUtil.STREAM_CODEC_VECTOR3FC, SkySettings::skyColor,
             ByteBufCodecs.BOOL, SkySettings::renderDarkDisc,
             SkySettings::new
     );
