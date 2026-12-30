@@ -1,14 +1,20 @@
 package net.occasions.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerEntityGetter;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
+import net.occasions.occasion.CropGrowth;
 import net.occasions.occasion.OccasionManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,5 +32,18 @@ public abstract class ServerLevelMixin extends Level implements WorldGenLevel, S
     @Inject(method = "tick", at = @At(value = "TAIL"))
     private void endLevelTick(BooleanSupplier haveTime, CallbackInfo ci) {
         OccasionManager.tick((ServerLevel) (Object) this);
+    }
+
+    @WrapOperation(method = "tickChunk", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;randomTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
+    private void occasions$randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, Operation<Void> original) {
+        int ticks = CropGrowth.getRandomTicks(level, state, random);
+        BlockState currentState = state;
+        for (int i = 0; i < ticks; i++) {
+            original.call(currentState, level, pos, random);
+            currentState = level.getBlockState(pos);
+            if (!currentState.is(state.getBlock()) || !currentState.isRandomlyTicking()) {
+                break;
+            }
+        }
     }
 }

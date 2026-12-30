@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#minecraft:crops",
+    "minecraft:cave_vines",
+    "minecraft:cocoa",
+    "minecraft:nether_wart",
+    "minecraft:sugar_cane",
+    "minecraft:sweet_berry_bush",
+    {
+      "id": "farmz:glistering_cave_vines",
+      "required": false
+    }
+  ]
+}

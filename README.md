@@ -354,12 +354,13 @@ If both `targets` and `entities` are set, an entity has to fit both.
 The mob gets healed to its new max health after the attributes got added.
 
 #### Occasion
-An occasion can change how many mobs spawn with a modifier while it is active. The path to those files is
+An occasion can change how many mobs spawn with a modifier and how fast crops grow while it is active. The path to those files is
 `data/<namespace>/occasions/occasion/<name>.json`, where the namespace and name are the ones of the occasion, like
 `data/occasions/occasions/occasion/crimson_phase.json` for `occasions:crimson_phase`.
 
 An occasion can include:
 - modifier_chance (decimal): chance from `0` to `1` that a mob spawns with a modifier, replaces the chance of the config. Without it, the chance of the config gets used
+- crop_growth (decimal): growth speed multiplier from `0` to `64` for crops, `2` doubles the speed and `0` stops the growth. Without it, crops grow at normal speed
 
 ```json
 {
@@ -368,6 +369,8 @@ An occasion can include:
 ```
 
 To only let a modifier appear during an occasion, use the `occasions` field of the modifier.
+
+The crops which get affected by `crop_growth` are set by the block tag `occasions:boosted_crops`. With FarmZ, the fixed timed crop growth gets multiplied too.
 
 ### Commands
 

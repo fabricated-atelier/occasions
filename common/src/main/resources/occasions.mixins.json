@@ -3,11 +3,13 @@
   "minVersion": "0.8",
   "package": "net.occasions.mixin",
   "compatibilityLevel": "JAVA_25",
+  "plugin": "net.occasions.mixin.OccasionsMixinPlugin",
   "mixins": [
     "EntityMixin",
     "LivingEntityMixin",
     "MobMixin",
-    "ServerLevelMixin"
+    "ServerLevelMixin",
+    "compat.FarmZCropGrowthMixin"
   ],
   "client": [
     "client.FogRendererMixin",
