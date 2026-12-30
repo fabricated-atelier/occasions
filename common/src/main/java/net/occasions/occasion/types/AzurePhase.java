@@ -5,7 +5,7 @@ import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
 
-public class MaroonPhase extends OccasionType {
+public class AzurePhase extends OccasionType {
     @Override
     public OccasionGrade getGrade() {
         return OccasionGrade.BENEFICIAL;
@@ -14,6 +14,11 @@ public class MaroonPhase extends OccasionType {
     @Override
     public int getDefaultDuration() {
         return 36000;
+    }
+
+    @Override
+    public int getArgbColor() {
+        return 0xFF007FFF;
     }
 
     @Override

@@ -10,6 +10,7 @@
     "ServerLevelMixin"
   ],
   "client": [
+    "client.CloudRendererMixin",
     "client.FogRendererMixin",
     "client.LevelExtractorMixin",
     "client.LivingEntityRendererMixin",
@@ -19,5 +20,6 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixinextras": {"minVersion": "0.5.5"}
 }

@@ -3,7 +3,7 @@ package net.occasions.init;
 import net.occasions.OccasionsMain;
 import net.occasions.occasion.OccasionType;
 import net.occasions.occasion.types.CrimsonPhase;
-import net.occasions.occasion.types.MaroonPhase;
+import net.occasions.occasion.types.AzurePhase;
 import net.occasions.util.IdentifierHolder;
 
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ public interface OccasionInit {
     List<IdentifierHolder<? extends OccasionType>> ALL = new ArrayList<>();
 
     IdentifierHolder<CrimsonPhase> CRIMSON = register("crimson_phase", new CrimsonPhase());
-    IdentifierHolder<MaroonPhase> MAROON = register("maroon_phase", new MaroonPhase());
+    IdentifierHolder<AzurePhase> AZURE = register("azure_phase", new AzurePhase());
 
     private static <T extends OccasionType> IdentifierHolder<T> register(String name, T occasion) {
         IdentifierHolder<T> entry = new IdentifierHolder<>(OccasionsMain.identifierOf(name), occasion);

@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
+import net.occasions.occasion.data.CloudHorizontalMovementSettings;
 import net.occasions.occasion.data.CloudSettings;
 import net.occasions.occasion.data.FogSettings;
 import net.occasions.occasion.data.SkySettings;
@@ -29,10 +30,16 @@ public abstract class OccasionType {
 
     public abstract int getDefaultDuration();
 
+    public abstract int getArgbColor();
+
     protected static double getNormalizedIntensity(Level level, OccasionEntry entry, float partialTicks) {
+        return getNormalizedIntensity(entry, level.getGameTime(), partialTicks);
+    }
+
+    protected static double getNormalizedIntensity(OccasionEntry entry, long gameTime, float partialTicks) {
         float fadeInTicks = 300;
         float fadeOutTicks = 120;
-        double progress = entry.getNormalizedProgress(level.getGameTime() + partialTicks);
+        double progress = entry.getNormalizedProgress(gameTime + partialTicks);
         double elapsed = progress * entry.duration();
         double remaining = entry.duration() - elapsed;
 
@@ -58,6 +65,11 @@ public abstract class OccasionType {
 
     @Nullable
     public CloudSettings adjustCloudSettings(Level level, OccasionEntry entry, CloudSettings original, float partialTicks) {
+        return null;
+    }
+
+    @Nullable
+    public CloudHorizontalMovementSettings adjustCloudHorizontalMovementSettings(Level level, OccasionEntry entry, CloudHorizontalMovementSettings original, float partialTicks) {
         return null;
     }
 }

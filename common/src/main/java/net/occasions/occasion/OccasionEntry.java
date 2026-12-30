@@ -8,6 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
+import net.occasions.occasion.data.CloudHorizontalMovementSettings;
 import net.occasions.occasion.data.CloudSettings;
 import net.occasions.occasion.data.FogSettings;
 import net.occasions.occasion.data.SkySettings;
@@ -91,5 +92,10 @@ public record OccasionEntry(Holder<OccasionType> type, long startTime, long dura
     @Nullable
     public CloudSettings adjustCloudSettings(Level level, CloudSettings original, float partialTicks) {
         return this.getType().adjustCloudSettings(level, this, original, partialTicks);
+    }
+
+    @Nullable
+    public CloudHorizontalMovementSettings adjustCloudHorizontalMovementSettings(Level level, CloudHorizontalMovementSettings original, float partialTicks) {
+        return this.getType().adjustCloudHorizontalMovementSettings(level, this, original, partialTicks);
     }
 }
