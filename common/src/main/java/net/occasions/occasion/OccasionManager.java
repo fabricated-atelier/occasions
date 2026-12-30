@@ -74,7 +74,7 @@ public class OccasionManager {
     }
 
     public static void clear(ServerLevel level) {
-        setData(level, OccasionsData.EMPTY);
+        setData(level, new OccasionsData(List.of(), getData(level).previous()));
     }
 
     public static void tick(ServerLevel level) {
