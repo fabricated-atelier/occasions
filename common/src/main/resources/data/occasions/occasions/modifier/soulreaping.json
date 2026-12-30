@@ -13,6 +13,7 @@
     "fallback": 1
   },
   "weight": 20,
+  "dimensions": "minecraft:the_nether",
   "color": "#3FD0C9",
   "experience": {
     "type": "minecraft:linear",
