@@ -1,6 +1,11 @@
 package net.occasions.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
@@ -37,5 +42,22 @@ public abstract class SkyRendererMixin implements AutoCloseable {
         state.sunriseAndSunsetColor = skySettings.sunriseAndSunsetColor();
         state.skyColor = skySettings.skyColor();
         state.shouldRenderDarkDisc = skySettings.renderDarkDisc();
+    }
+
+    @WrapOperation(method = "renderSunMoonAndStars", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSun(Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)V"))
+    private void adjustMoonRendering(SkyRenderer instance, RenderPass renderPass, float rainBrightness, PoseStack poseStack, Operation<Void> original) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            original.call(instance, renderPass, rainBrightness, poseStack);
+            return;
+        }
+        OccasionsData data = OccasionManager.getData(level);
+        Optional<OccasionEntry> activeEntry = OccasionManager.getActiveEntry(level, data);
+        if (activeEntry.isEmpty()) {
+            original.call(instance, renderPass, rainBrightness, poseStack);
+            return;
+        }
+
+        // original.call(instance, renderPass, rainBrightness, poseStack);
     }
 }

@@ -62,7 +62,7 @@ public class OccasionsMainFabric implements ModInitializer {
         );
 
         OccasionInit.ALL.forEach(holder ->
-                Registry.register(occasionRegistry, holder.id(), holder.entry())
+                Registry.register(occasionRegistry, holder.getId(), holder.entry())
         );
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
                     CommandProvider.getOrCreateBaseNode(dispatcher);

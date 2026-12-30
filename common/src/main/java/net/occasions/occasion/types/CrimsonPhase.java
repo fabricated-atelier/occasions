@@ -6,10 +6,7 @@ import net.minecraft.world.level.Level;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionGrade;
 import net.occasions.occasion.OccasionType;
-import net.occasions.occasion.data.CloudHorizontalMovementSettings;
-import net.occasions.occasion.data.CloudSettings;
-import net.occasions.occasion.data.FogSettings;
-import net.occasions.occasion.data.SkySettings;
+import net.occasions.occasion.data.*;
 import net.occasions.util.OccasionsMath;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -92,5 +89,10 @@ public class CrimsonPhase extends OccasionType {
                 Mth.lerp(eased, original.x(), original.x() * 20.05),
                 Mth.lerp(eased, original.z(), original.z() * 20.05)
         );
+    }
+
+    @Override
+    public @Nullable CloudHorizontalMovementSettings adjustMoonRenderingSettings(Level level, OccasionEntry entry, MoonRenderingSettings original, float partialTicks) {
+        return super.adjustMoonRenderingSettings(level, entry, original, partialTicks);
     }
 }

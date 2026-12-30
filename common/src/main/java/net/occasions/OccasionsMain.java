@@ -24,6 +24,7 @@ public class OccasionsMain {
         MobEffectInit.init();
         OccasionInit.init();
         CommandInit.init();
+        TagKeyInit.initialize();
     }
 
     public static Identifier identifierOf(String name) {

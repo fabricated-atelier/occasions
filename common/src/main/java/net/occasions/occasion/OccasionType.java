@@ -9,10 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
-import net.occasions.occasion.data.CloudHorizontalMovementSettings;
-import net.occasions.occasion.data.CloudSettings;
-import net.occasions.occasion.data.FogSettings;
-import net.occasions.occasion.data.SkySettings;
+import net.occasions.occasion.data.*;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class OccasionType {
@@ -70,6 +67,11 @@ public abstract class OccasionType {
 
     @Nullable
     public CloudHorizontalMovementSettings adjustCloudHorizontalMovementSettings(Level level, OccasionEntry entry, CloudHorizontalMovementSettings original, float partialTicks) {
+        return null;
+    }
+
+    @Nullable
+    public CloudHorizontalMovementSettings adjustMoonRenderingSettings(Level level, OccasionEntry entry, MoonRenderingSettings original, float partialTicks) {
         return null;
     }
 }
