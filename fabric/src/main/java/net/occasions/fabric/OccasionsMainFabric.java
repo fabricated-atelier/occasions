@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
@@ -21,6 +22,7 @@ import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 import net.occasions.occasion.OccasionType;
 import net.occasions.occasion.OccasionsData;
+import net.occasions.occasion.types.AurumPhase;
 
 public class OccasionsMainFabric implements ModInitializer {
     public static AttachmentType<OccasionsData> OCCASIONS_DATA;
@@ -69,6 +71,8 @@ public class OccasionsMainFabric implements ModInitializer {
                     );
                 }
         );
+
+        ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> AurumPhase.onPlayerJoin(listener.getPlayer()));
 
         OCCASIONS_DATA = AttachmentRegistry.create(OccasionsMain.identifierOf("occasions"), builder -> builder
                 .initializer(() -> OccasionsData.EMPTY)

@@ -2,12 +2,14 @@ package net.occasions.neoforge;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.*;
 import net.occasions.OccasionsMain;
@@ -17,6 +19,7 @@ import net.occasions.data.OccasionSettingsLoader;
 import net.occasions.init.*;
 import net.occasions.network.packet.ModifierSyncPayload;
 import net.occasions.occasion.OccasionsData;
+import net.occasions.occasion.types.AurumPhase;
 
 import java.util.function.Supplier;
 
@@ -90,6 +93,12 @@ public class OccasionsMainNeoForge {
                         }
                 )
         );
+
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                AurumPhase.onPlayerJoin(player);
+            }
+        });
 
         DeferredRegister<AttachmentType<?>> attachmentTypes = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, OccasionsMain.MOD_ID);
         attachmentTypes.register(modBus);
