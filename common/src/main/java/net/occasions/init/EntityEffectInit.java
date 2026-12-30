@@ -7,7 +7,9 @@ import net.occasions.effect.ApplyStatusEffect;
 import net.occasions.effect.AuraEffect;
 import net.occasions.effect.DrainExperienceEffect;
 import net.occasions.effect.HealEffect;
+import net.occasions.effect.ItemCooldownEffect;
 import net.occasions.effect.PushEffect;
+import net.occasions.effect.RandomTeleportEffect;
 import net.occasions.effect.SwapEffect;
 import net.occasions.util.IdentifierHolder;
 
@@ -24,6 +26,8 @@ public interface EntityEffectInit {
     IdentifierHolder<MapCodec<HealEffect>> HEAL = register("heal", HealEffect.CODEC);
     IdentifierHolder<MapCodec<DrainExperienceEffect>> DRAIN_EXPERIENCE = register("drain_experience", DrainExperienceEffect.CODEC);
     IdentifierHolder<MapCodec<SwapEffect>> SWAP = register("swap", SwapEffect.CODEC);
+    IdentifierHolder<MapCodec<RandomTeleportEffect>> RANDOM_TELEPORT = register("random_teleport", RandomTeleportEffect.CODEC);
+    IdentifierHolder<MapCodec<ItemCooldownEffect>> ITEM_COOLDOWN = register("item_cooldown", ItemCooldownEffect.CODEC);
 
     static <T extends EnchantmentEntityEffect> IdentifierHolder<MapCodec<T>> register(String name, MapCodec<T> effect) {
         IdentifierHolder<MapCodec<T>> holder = new IdentifierHolder<>(OccasionsMain.identifierOf(name), effect);

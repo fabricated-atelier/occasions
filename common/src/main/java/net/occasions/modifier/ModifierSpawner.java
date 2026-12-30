@@ -35,7 +35,7 @@ public class ModifierSpawner {
         if (random.nextFloat() >= chance) {
             return;
         }
-        ModifierLoader.pickModifier(mob.getType(), occasion, random).ifPresent(id -> ModifierLoader.getModifier(id).ifPresent(modifier -> {
+        ModifierLoader.pickModifier(mob.getType(), level.dimension(), occasion, random).ifPresent(id -> ModifierLoader.getModifier(id).ifPresent(modifier -> {
             int modifierLevel = modifier.rollLevel(random);
             Modifiers.apply(mob, id, modifier, modifierLevel);
             // OccasionsMain.LOGGER.debug("Rolled modifier {} level {} for {} ({})", id, modifierLevel, BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()), reason);

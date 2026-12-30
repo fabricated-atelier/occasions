@@ -136,7 +136,7 @@ public class ModifierCommands implements CommandProvider {
         Holder.Reference<EntityType<?>> type = ResourceArgument.getSummonableEntityType(context, "entity");
         RandomSource random = source.getLevel().getRandom();
         Optional<Holder<OccasionType>> occasion = OccasionManager.getActiveEntry(source.getLevel(), OccasionManager.getData(source.getLevel())).map(OccasionEntry::type);
-        Identifier id = requestedId != null ? requestedId : ModifierLoader.pickModifier(type.value(), occasion, random).orElseThrow(() -> ERROR_NONE_FITTING.create(type.value().getDescription()));
+        Identifier id = requestedId != null ? requestedId : ModifierLoader.pickModifier(type.value(), source.getLevel().dimension(), occasion, random).orElseThrow(() -> ERROR_NONE_FITTING.create(type.value().getDescription()));
         Modifier modifier = getModifier(id, level);
         if (!modifier.supports(type.value())) {
             throw ERROR_UNSUPPORTED.create(id, type.value().getDescription());
@@ -219,15 +219,15 @@ public class ModifierCommands implements CommandProvider {
             throw type == null ? ERROR_EMPTY.create() : ERROR_NONE_FITTING.create(type.getDescription());
         }
         Optional<Holder<OccasionType>> occasion = OccasionManager.getActiveEntry(source.getLevel(), OccasionManager.getData(source.getLevel())).map(OccasionEntry::type);
-        int totalWeight = ids.stream().map(ModifierLoader.allModifiers()::get).filter(modifier -> modifier.canAppearDuring(occasion)).mapToInt(Modifier::weight).sum();
+        int totalWeight = ids.stream().map(ModifierLoader.allModifiers()::get).filter(modifier -> modifier.canAppear(source.getLevel().dimension(), occasion)).mapToInt(Modifier::weight).sum();
         source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.header", ids.size()), false);
         for (Identifier id : ids) {
             Modifier modifier = ModifierLoader.allModifiers().get(id);
             if (type == null) {
-                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry", idComponent(id, modifier), modifier.weight(), modifier.maxLevel()).append(occasionsComponent(modifier)), false);
+                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry", idComponent(id, modifier), modifier.weight(), modifier.maxLevel()).append(occasionsComponent(modifier)).append(dimensionsComponent(modifier)), false);
             } else {
-                String chance = String.format(Locale.ROOT, "%.1f", totalWeight > 0 && modifier.canAppearDuring(occasion) ? modifier.weight() * 100.0F / totalWeight : 0.0F);
-                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry_chance", idComponent(id, modifier), modifier.weight(), modifier.maxLevel(), chance).append(occasionsComponent(modifier)), false);
+                String chance = String.format(Locale.ROOT, "%.1f", totalWeight > 0 && modifier.canAppear(source.getLevel().dimension(), occasion) ? modifier.weight() * 100.0F / totalWeight : 0.0F);
+                source.sendSuccess(() -> Component.translatable("commands.occasions.modifier.list.entry_chance", idComponent(id, modifier), modifier.weight(), modifier.maxLevel(), chance).append(occasionsComponent(modifier)).append(dimensionsComponent(modifier)), false);
             }
         }
         return ids.size();
@@ -258,6 +258,13 @@ public class ModifierCommands implements CommandProvider {
         return modifier.occasions()
                 .map(occasions -> Component.translatable("commands.occasions.modifier.list.occasions", occasions.stream().map(Holder::getRegisteredName).collect(Collectors.joining(", "))))
                 .orElseGet(Component::empty);
+    }
+
+    private static Component dimensionsComponent(Modifier modifier) {
+        if (modifier.dimensions().isEmpty()) {
+            return Component.empty();
+        }
+        return Component.translatable("commands.occasions.modifier.list.dimensions", modifier.dimensions().stream().map(dimension -> dimension.identifier().toString()).collect(Collectors.joining(", ")));
     }
 
     private static Component attributeComponent(Holder<Attribute> attribute, AttributeModifier modifier) {

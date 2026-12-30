@@ -40,6 +40,7 @@ A modifier can include:
 - max_level (integer): determines the max level of the modifier, default `1`
 - level_weight (level based value): determines the chance of each level compared to the other levels, every level has the same chance by default
 - occasions: one occasion, a list of occasions or an occasion tag starting with `#`, like `occasions:crimson_phase`. The modifier only appears while one of them is active, by default it always can appear
+- dimensions: one dimension or a list of dimensions, like `minecraft:the_end`. The modifier only appears in one of them, by default it can appear in every dimension. The dimension also has to be enabled in the config
 - color (string): hex color like `#C0302A`, used to tint the mob and the screen border, default `#FFFFFF`
 - attributes: attribute modifiers which get added to the mob on spawn
   - attribute (string): attribute id (vanilla existing ones can be found below)
@@ -120,7 +121,7 @@ A modifier can include:
 ```
 
 ##### Level Based Values
-Every attribute `amount`, `level_weight`, `experience`, the aura `radius`, the values of `occasions:heal`, `occasions:push` and `occasions:drain_experience` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
+Every attribute `amount`, `level_weight`, `experience`, the aura `radius`, the values of `occasions:heal`, `occasions:push`, `occasions:drain_experience`, `occasions:random_teleport` and `occasions:item_cooldown` and the numeric values of the vanilla effects can be a plain number or scale with the modifier level, like the values of vanilla
 enchantments. Level 1 always uses the `base` value.
 - plain number like `2.5`: same value on every level
 - `minecraft:linear`: `base` + `per_level_above_first` for each level above 1
@@ -268,7 +269,9 @@ All vanilla enchantment entity effects can be used, they work the same way as in
 - `occasions:aura`: applies a nested effect to all fitting entities around the affected entity
 - `occasions:drain_experience`: removes experience from the affected player
 - `occasions:heal`: heals the affected entity, also works on undead mobs
+- `occasions:item_cooldown`: puts items on cooldown for the affected player
 - `occasions:push`: pushes the affected entity away from the modified mob, pulls it closer or tosses it up
+- `occasions:random_teleport`: teleports the affected entity to a random place with solid ground nearby
 - `occasions:swap`: swaps the places of the affected entity and the modified mob, only if there is safe ground below the mob
 
 `occasions:apply_mob_effect` has the same fields as the vanilla one and can include:
@@ -279,6 +282,13 @@ All vanilla enchantment entity effects can be used, they work the same way as in
 
 `occasions:heal` requires:
 - amount (level based value): health to heal, `2` is one heart
+
+`occasions:item_cooldown` requires:
+- items: one item, a list of items or an item tag starting with `#`, like `minecraft:ender_pearl`
+- duration (level based value): cooldown in seconds
+
+`occasions:random_teleport` requires:
+- radius (level based value): max distance in blocks in each direction
 
 `occasions:push` can include:
 - horizontal (level based value): strength away from the modified mob, a negative value pulls towards it, default `0`
@@ -375,7 +385,7 @@ The crops which get affected by `crop_growth` are set by the block tag `occasion
 ### Commands
 
 `/occasions modifier summon entity [modifier] [level] [pos]`
-- Summon a mob with a modifier. Without a modifier, a random one which fits the mob and the active occasion gets picked by weight, without a level, a random level gets picked. The spawn settings of the config get ignored
+- Summon a mob with a modifier. Without a modifier, a random one which fits the mob, the dimension and the active occasion gets picked by weight, without a level, a random level gets picked. The spawn settings of the config get ignored
 
 `/occasions modifier apply targets modifier [level]`
 - Give existing mobs a modifier and heal them to their max health. An existing modifier gets replaced, targets which do not fit the modifier get skipped
@@ -387,7 +397,7 @@ The crops which get affected by `crop_growth` are set by the block tag `occasion
 - Print the modifier, level and attributes of a mob and whether it can not despawn
 
 `/occasions modifier list [entity]`
-- Print all loaded modifiers with their weight and max level. With an entity, only the fitting modifiers and their current chance to get picked get printed, modifiers which need another occasion have a chance of 0%
+- Print all loaded modifiers with their weight and max level. With an entity, only the fitting modifiers and their current chance to get picked get printed, modifiers which need another occasion or dimension have a chance of 0%
 
 Modifiers with a `weight` of `0` never spawn naturally, but can still be used with `summon` and `apply`.  
 Modified mobs can also get selected in vanilla commands, for example to remove all berserk mobs:  

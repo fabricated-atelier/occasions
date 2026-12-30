@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "plugin": "net.occasions.mixin.OccasionsMixinPlugin",
   "mixins": [
+    "EndCityPieceMixin",
     "EntityMixin",
     "LivingEntityMixin",
     "MobMixin",

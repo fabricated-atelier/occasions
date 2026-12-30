@@ -8,10 +8,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
 import net.occasions.occasion.OccasionType;
 
@@ -74,11 +76,11 @@ public class ModifierLoader implements PreparableReloadListener {
         return modifiers;
     }
 
-    public static Optional<Identifier> pickModifier(EntityType<?> type, Optional<Holder<OccasionType>> occasion, RandomSource random) {
+    public static Optional<Identifier> pickModifier(EntityType<?> type, ResourceKey<Level> dimension, Optional<Holder<OccasionType>> occasion, RandomSource random) {
         List<Map.Entry<Identifier, Modifier>> candidates = new ArrayList<>();
         int totalWeight = 0;
         for (Map.Entry<Identifier, Modifier> entry : modifiers.entrySet()) {
-            if (entry.getValue().canApplyTo(type, occasion)) {
+            if (entry.getValue().canApplyTo(type, dimension, occasion)) {
                 candidates.add(entry);
                 totalWeight += entry.getValue().weight();
             }
