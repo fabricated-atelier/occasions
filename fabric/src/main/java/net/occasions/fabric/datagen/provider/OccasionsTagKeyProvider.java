@@ -35,7 +35,7 @@ public class OccasionsTagKeyProvider {
 
         @Override
         protected void addTags(HolderLookup.Provider registries) {
-            builder(TagKeyInit.OccasionTags.FOR_BREEDING.entry())
+            builder(TagKeyInit.OccasionTags.BENEFICIAL_FOR_ANIMALS.entry())
                     .add(OccasionInit.VIRIDIAN.key());
         }
     }

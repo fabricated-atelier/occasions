@@ -1,0 +1,26 @@
+{
+  "magic_charge_down": {
+    "sounds": [
+      "occasions:magic_charge_down"
+    ],
+    "subtitle": "sound.occasions.magic_charge_down"
+  },
+  "magic_charge_down_crushed": {
+    "sounds": [
+      "occasions:magic_charge_down_crushed"
+    ],
+    "subtitle": "sound.occasions.magic_charge_down_crushed"
+  },
+  "magic_charge_up": {
+    "sounds": [
+      "occasions:magic_charge_up"
+    ],
+    "subtitle": "sound.occasions.magic_charge_up"
+  },
+  "magic_charge_up_crushed": {
+    "sounds": [
+      "occasions:magic_charge_up_crushed"
+    ],
+    "subtitle": "sound.occasions.magic_charge_up_crushed"
+  }
+}

@@ -15,7 +15,7 @@ public interface TagKeyInit {
     interface OccasionTags {
         List<IdentifierHolder<TagKey<OccasionType>>> ALL_OCCASION_TAGS = new ArrayList<>();
 
-        IdentifierHolder<TagKey<OccasionType>> FOR_BREEDING = create("for_breeding");
+        IdentifierHolder<TagKey<OccasionType>> BENEFICIAL_FOR_ANIMALS = create("beneficial_for_animals");
 
         @SuppressWarnings("SameParameterValue")
         private static IdentifierHolder<TagKey<OccasionType>> create(String name) {

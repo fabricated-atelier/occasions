@@ -5,7 +5,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
-import net.occasions.init.OccasionInit;
+import net.occasions.init.TagKeyInit;
 import net.occasions.occasion.OccasionEntry;
 import net.occasions.occasion.OccasionManager;
 import org.jspecify.annotations.Nullable;
@@ -35,7 +35,7 @@ public abstract class AnimalMixin extends AgeableMob {
             Optional<OccasionEntry> optional = OccasionManager.getActiveEntry(level, OccasionManager.getData(level));
             if (optional.isPresent()) {
                 OccasionEntry entry = optional.get();
-                if (entry.getType().equals(OccasionInit.VIRIDIAN.entry())) {
+                if (entry.getType().is(level, TagKeyInit.OccasionTags.BENEFICIAL_FOR_ANIMALS.entry())) {
                     AgeableMob otherOffspring = this.getBreedOffspring(level, partner);
                     if (otherOffspring != null) {
                         otherOffspring.setBaby(true);

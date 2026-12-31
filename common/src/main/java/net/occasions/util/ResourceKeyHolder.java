@@ -1,5 +1,7 @@
 package net.occasions.util;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
@@ -11,5 +13,9 @@ import net.minecraft.resources.ResourceKey;
 public record ResourceKeyHolder<T, S extends T>(ResourceKey<T> key, S entry) {
     public Identifier getId() {
         return key.identifier();
+    }
+
+    public Holder.Reference<T> getHolder(Registry<T> registry) {
+        return registry.get(key).orElseThrow();
     }
 }

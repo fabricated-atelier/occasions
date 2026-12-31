@@ -32,4 +32,4 @@ bin/
 
 run/
 runs/
-common/src/main/generated/*
+common/src/main/generated/.cache/*

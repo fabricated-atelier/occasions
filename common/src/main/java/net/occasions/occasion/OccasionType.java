@@ -2,11 +2,13 @@ package net.occasions.occasion;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.occasions.OccasionsMain;
 import net.occasions.occasion.data.*;
@@ -18,6 +20,13 @@ public abstract class OccasionType {
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<OccasionType>> STREAM_CODEC =
             ByteBufCodecs.holderRegistry(OccasionsMain.OCCASIONS_REGISTRY_KEY);
 
+    public boolean is(Level level, TagKey<OccasionType> tag) {
+        Registry<OccasionType> registry = level.registryAccess().lookupOrThrow(OccasionsMain.OCCASIONS_REGISTRY_KEY);
+        return registry.getResourceKey(this)
+                .flatMap(registry::get)
+                .map(holder -> holder.is(tag))
+                .orElse(false);
+    }
 
     public abstract OccasionGrade getGrade();
 
