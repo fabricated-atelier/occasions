@@ -11,6 +11,7 @@
     "ExperienceOrbMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "NearestAttackableTargetGoalMixin",
     "PlayerMixin",
     "ServerLevelMixin",
     "compat.EnvironmentZTemperatureMixin",
